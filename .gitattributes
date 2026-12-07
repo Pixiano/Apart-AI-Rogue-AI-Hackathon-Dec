@@ -1,0 +1,6 @@
+# Keep committed text as LF and check it out as LF, so file hashes in the pre-registration
+# can be checked on Windows without CRLF changes.
+* text=auto eol=lf
+*.svg text eol=lf
+*.pdf binary
+*.png binary

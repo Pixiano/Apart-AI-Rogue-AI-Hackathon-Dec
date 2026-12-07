@@ -1,6 +1,28 @@
+# local only (never committed or pushed)
 _local/
+.claude/
+
+# papers kept locally only (copyright)
 papers/pdf/
+papers/txt/
+
+# secrets
+.env
+.env.*
+*.key
+
+# python
 __pycache__/
 *.pyc
-.env
-.claude/
+.venv/
+venv/
+
+# large local artifacts (models, raw dumps)
+*.gguf
+*.safetensors
+
+# os/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this software or data, please cite it as below."
+title: "Who Steered This Action? Counterfactual Replay Attribution for AI Agents (working title)"
+type: software
+authors:
+  - family-names: "Kumar"
+    given-names: "Vatsal"
+repository-code: "https://github.com/Pixiano/Apart-AI-Rogue-AI-Hackathon-Dec"
+license: "MIT"
+keywords:
+  - agent attribution
+  - AI safety
+  - counterfactual replay
+  - pre-registration
