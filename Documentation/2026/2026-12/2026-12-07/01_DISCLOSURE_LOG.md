@@ -1,0 +1,13 @@
+# Disclosure log: pre-sprint vs sprint work
+
+Only work done during the sprint weekend (Fri 11 to Sun 13 Dec 2026) is judged. Everything below was done **before** the sprint and must be marked as pre-existing in the README and the report.
+
+| Date | Pre-sprint item | Type |
+|---|---|---|
+| 27 Nov - 4 Dec | Sprint notes, roadmap, lessons from earlier sprints (`prep/01_*`, `prep/RESEARCH_SPRINT_*`) | Planning only |
+| 7 Dec | Source of truth, literature reading (47 papers listed, 30 read), question map, design and statistics plan, tool and data survey, side-option analysis (`prep/00_*`, `prep/02_*`, `prep/explore/`) | Planning and reading, no experiments |
+| 7 Dec | A small theory script computing power and base-rate numbers (`prep/explore/F_scratch/f_theory_checks.py`) | Back-of-envelope maths, no data |
+
+| 7 Dec | Local inference backend for Inkling 2 Mini (built by the author before the sprint) | Infrastructure setup, no experiments |
+
+No experiment code, data or results exist yet. Add a row for any setup or pilot done 8-10 Dec.

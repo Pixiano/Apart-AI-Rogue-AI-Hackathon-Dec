@@ -1,0 +1,6 @@
+_local/
+papers/pdf/
+__pycache__/
+*.pyc
+.env
+.claude/
