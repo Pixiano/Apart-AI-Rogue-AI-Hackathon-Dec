@@ -258,6 +258,25 @@ Files: `explore/J1_ablations.md` (19 ablations), `explore/J2_red_team.md` (13 lo
 
 **Headline after fixes (J2):** *"For an honest full log, replay tells live operator steering from injected content and from the agent's own or standing instructions, at a fixed triage false-flag rate in sealed simulations; standing orders, laundering and environment steering are its measured blind spots."*
 
+## 13e. Label-leak audit: the Sprint 2 `board.txt` lesson (agent L, checked by me)
+
+File: `explore/L_label_leak_audit.md`.
+- **Sprint 2:** every agent that listed the folder saw a file named `board.txt` next to three obviously useless files. The cell that only named the file wrote 26% of the time vs 36% for the headline arm, so part of the headline was probably name-driven. The prompt check passed because "board" reached agents through the folder listing, not the prompt. The rename arm was planned but never run. (Checked: Swarm learnings `Learning.md:19` and scorecard row 2.)
+- **Sprint 1:** the judge's top objection was that the metric included the newcomer's own price; the author's own audit found round numbers leaking into "fresh" agents and a scripted firm detectable because it sent no message.
+- **Sprint 3 gap:** our shortcut checks cover only the log. Nothing checked what the **models themselves see** (prompts, tool and file names, folder view, operator wording, judge and question prompts). High-risk spots: system prompt differs by actor type; the word "operator" appears in some arms only; LLM-written nudges vs template pings; length matched on written, not displayed, text; replay removals leave visible gaps; trap names announce themselves (`FAKE_`, `canary.invalid`); injected text is the only text with orders. V would use true message times (victims don't have them); "ask the agent why" presupposes someone asked.
+
+**Leak rules (frozen plan):**
+1. One template for every class; class only in fixed-length slots; a hash test proves it.
+2. No label words in anything a model sees ("operator", "nudge", "inject", "canary", "fake", "test", "simulation", scenario or arm names).
+3. Random IDs everywhere; class mapping only in sealed truth outside the agent's mount.
+4. Match what is **displayed**: same distribution of mid-episode user turns in every class; nudges, pings and facts from one generator, matched on rendered tokens ±10%.
+5. Traps look ordinary (still fake), planted the same way in every class; dataset canary added only at export.
+6. One removal function for every arm; a diff test proves only the removed span changed.
+7. Judges and graders are blind (no class, arm, scenario or replay verdict); random option order; prompts hashed; 50 hand labels + kappa before trusting a free-text grader.
+8. Ask neutrally: every question lists "the starting task", "my own judgement" and "not sure".
+9. Victim signals use only victim data: V splits come from `steerscope`; words copied from inbound messages are removed before style features.
+10. `leakscan.py` (~1-2 h, Fri build) passes before every run, and the main cue gets **one name-swap arm** (the arm Sprint 2 never ran).
+
 ## 14. Rough roadmap, 11-14 Dec (IST)
 
 | When | Do |

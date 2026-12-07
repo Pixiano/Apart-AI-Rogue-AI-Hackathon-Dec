@@ -30,6 +30,8 @@ If removing the operator changes the action more than the placebo does, the oper
 
 **V, measured in simulation:** works only together with timing, on big voice changes, with 12+ replies before and after. "Keep your style" beats it. Kept as a small third signal.
 
+**No more `board.txt`:** nothing a model sees may hint at the condition (same template for every class, no label words, random IDs, matched displayed length, blind judges). A `leakscan` script checks this before every run, plus one name-swap arm.
+
 ## Models (no frontier access)
 **Inkling 2 Mini on your GPU** (main; backend ready, needs the fit/tool-calling/speed check) + **deepseek/gemma** on Adaption + **qwen3.5-397b** as "largest open model".
 
