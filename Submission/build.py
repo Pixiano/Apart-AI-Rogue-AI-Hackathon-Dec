@@ -30,7 +30,7 @@ def cite(m):
     return f"@@{order.index(k) + 1}@@"
 
 
-body = re.sub(r"\{([A-Za-z]+\d{4}[a-z]?)\}", cite, body)
+body = re.sub(r"\{([A-Za-z]+\d{4}[A-Za-z]*)\}", cite, body)
 body = re.sub(r"(?:@@\d+@@)+", lambda m: "<span class='c'>[" + ", ".join(re.findall(r"@@(\d+)@@", m.group(0))) + "]</span>", body)
 body = body.replace('<div id="refs"></div>', "<ol class='refs'>" + "".join(f"<li>{html.escape(ent[k])}</li>" for k in order) + "</ol>")
 star = set(order)
