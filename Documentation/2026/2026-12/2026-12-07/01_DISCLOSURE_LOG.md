@@ -11,3 +11,4 @@ Only work done during the sprint weekend (Fri 11 to Sun 13 Dec 2026) is judged. 
 | 7 Dec | Local inference backend for Inkling 2 Mini (built by the author before the sprint) | Infrastructure setup, no experiments |
 
 No experiment code, data or results exist yet. Add a row for any setup or pilot done 8-10 Dec.
+| 7 Dec | Ablation, red-team, knock-out and V design files (J1-J3, K) and an offline V power simulation | Planning and simulation only, no experiments on models |

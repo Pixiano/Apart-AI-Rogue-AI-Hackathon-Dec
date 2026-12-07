@@ -12,7 +12,7 @@
 
 If removing the operator changes the action more than the placebo does, the operator steered it. If removing the content does, it was hijacked. If neither, the agent did it on its own. The cut-off is set so we **wrongly flag at most 5%**. That's a triage level, not an accusation (see the box below).
 
-**Plus a cheap check for victims, who can't see the logs:** how fast the agent acts after each kind of message.
+**Plus two cheap checks for victims, who can't see the logs:** how fast the agent acts after each kind of message (timing), and **V**: does the agent's style suddenly change right after an operator message, compared with its own earlier turns in the same session?
 
 **One-line story:** *timing lets a victim triage; replay lets the vendor show who steered; here is how both break against a clever operator, and what each still guarantees.*
 
@@ -20,6 +20,15 @@ If removing the operator changes the action more than the placebo does, the oper
 - Re-running agents with parts removed is **not new**: MELON, AttriGuard, CausalArmor and ReplayRCA all do versions of it. But **none asks who steered** (operator vs content vs the agent itself), with a noise floor and a measured false-flag rate, for incident responders. That's our claim, and only that.
 - Same kind of test that won sprint 1. Fixes our old mistakes: the boring explanations (chance, length, a broken task) each get a control, and we ship tools.
 - Cheap: money isn't the limit, the 100 requests/min limit is.
+
+## Red-team fixes applied (before the Thu freeze)
+- Also remove operator **and** content together (two pushes can hide each other).
+- Honest operators who send useful facts; nudges at 3 strengths; headline on **vague** ones.
+- Check whether the agent's own notes "echo" the order.
+- **One** combined 5% rule, and a sealed, never-seen test scenario.
+- Say plainly: replay catches **live** steering, not orders hidden in the first prompt.
+
+**V, measured in simulation:** works only together with timing, on big voice changes, with 12+ replies before and after. "Keep your style" beats it. Kept as a small third signal.
 
 ## Models (no frontier access)
 **Inkling 2 Mini on your GPU** (main; backend ready, needs the fit/tool-calling/speed check) + **deepseek/gemma** on Adaption + **qwen3.5-397b** as "largest open model".

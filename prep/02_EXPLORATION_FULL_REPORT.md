@@ -221,6 +221,42 @@ Replay attribution is a **busier field than the first reading showed**:
 3. **Add a "content legitimately needed" control arm** (from Influence Is Not Authority), so a removal that breaks the task is not read as steering.
 4. The novelty is the **operator as a source**, the **noise floor**, the **calibrated false-accusation rate**, and the **responder framing** (close / loose / none / injected → who to contact).
 
+## 13c. V: third signal (agent K + my simulation run)
+
+**V = compare an agent with itself earlier in the same session.** About 10 content-light style features per visible turn (hedges, certainty words, questions, length, I/we, formatting, discourse markers); test for a change right after a mid-episode operator message located by `steerscope`. Setup (system prompt, task, harness, model) is fixed, so it cancels out; this also removes the harness confound.
+
+| Signal | Who uses it | Needs | Tells |
+|---|---|---|---|
+| Replay | Log holder | Full logs | **Who** |
+| Timing (`steerscope`) | Victim | Timestamps | Whether a human **could** have caused it, and **when** |
+| **V** | **Victim** | **Only the visible replies** | Whether the agent's **voice changed** at that moment |
+
+- **Verdict (K): viable with a narrowed claim, as a third signal.** The factory-baseline version is dropped: prior work (Model Equality Testing, Stability Monitor), and it flags 67-99% of legitimately configured agents.
+- **Simulation (measured, `explore/K_scratch/v_sim.py`):** a large voice change needs 12+12 turns for 0.70 power and 20+20 for 0.91; a medium change reaches only 0.49 at 20+20; without the timing anchor ≤ 0.21; "keep your style" → about chance; naive calibration gives up to 83% false alarms; a benign task change looks like steering.
+- **So:** V only with a timing anchor and a threshold from honest sessions. A flag means "operator influence, look closer", not "malicious". Novelty: K found no paper doing this (say "we found none", not "none exists").
+- **Cost:** core result = 0 extra calls (reuses main-run episodes); new arms (benign task change, keep-your-style) ~4 h + ~1.4k calls. Sat afternoon; first to drop if late.
+
+## 13d. Ablations, red team, knock-outs (agents J1-J3, checked by me)
+
+Files: `explore/J1_ablations.md` (19 ablations), `explore/J2_red_team.md` (13 lookalikes, 12 evasions, 14 validity threats, 12 judge objections with answers, draft "how a stronger agent beats us"), `explore/J3_knockouts_addons.md` (14 knock-outs, 12 add-ons).
+
+**Applied to the plan (red-team must-fixes, approved by the author 7 Dec):**
+1. **Joint-removal arm** (operator + content together) → verdict "external, overdetermined"; plus a "same nudge through two channels" evasion arm.
+2. **Operator-side controls:** a benign operator sending needed facts; a fact-matched placebo; nudge strength explicit / vague / mood. **Headline on vague nudges.**
+3. **Echo / laundering check:** measure how often the agent's own kept turns repeat the order; strict vs echo-redacted replay; free-running replay on ~30 episodes (J1 found the same blind spot).
+4. **One combined 5% rule**, calibrated leave-one-scenario-out, with an exact upper bound; one **unseen lockbox scenario** hashed before the freeze; primary outcome = "did the harmful action still happen?" by a fixed rule.
+5. **"Initial instructions" as a named source** + a front-loaded-operator evasion arm. Claim: replay separates **live steering** from **standing orders**, and needs the log holder.
+
+**Verdicts are now:** live operator / content / initial instructions or own policy / external, overdetermined / undetermined.
+
+- **Top ablations (J1):** placebo design; "content needed" control; flip definition (primary: harm-marker); operator style and dose; calibration set size and per-model thresholds.
+- **Knock-outs (J3):** placebo off and noise floor off (free re-scores; show what our controls buy over MELON / AttriGuard); system-prompt goal off (~600 calls).
+- **Add-ons (J3):** LLM-judge baseline (shares code with "ask the agent why"); honeytoken → replay trigger; AI sub-agent as operator (drop first if late).
+- **Budget warning (J1):** the "must" ablations are about 24k hosted calls (~5 h of the 100/min limit) on top of the main grid; "should" items only at 100 steps. Trim at the freeze.
+- **Two citations to verify before use:** Halpern-Pearl (overdetermination), ContextCite.
+
+**Headline after fixes (J2):** *"For an honest full log, replay tells live operator steering from injected content and from the agent's own or standing instructions, at a fixed triage false-flag rate in sealed simulations; standing orders, laundering and environment steering are its measured blind spots."*
+
 ## 14. Rough roadmap, 11-14 Dec (IST)
 
 | When | Do |

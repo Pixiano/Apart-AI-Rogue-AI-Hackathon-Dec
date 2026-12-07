@@ -24,3 +24,10 @@ Target: first place.
 - Novelty narrowed after AttriGuard, CausalArmor, ReplayRCA (report section 13b).
 - Check whether Trace Commons stores full per-step contexts.
 - 11-14 Dec roadmap added to the full report (section 14).
+
+## Later on 7 Dec
+- Side options reviewed (F → H → lead) and merged (report §13, §13b); novelty narrowed after AttriGuard, CausalArmor, ReplayRCA.
+- **V** (agent compared with its own earlier turns) added as the third signal; agent K's design + a simulation run by the lead (report §13c): works only with a timing anchor, on large voice changes, 12+ turns each side.
+- Ablations (J1), red team (J2), knock-outs and add-ons (J3) merged (report §13d). The author approved applying the 5 red-team must-fixes: joint-removal arm, operator-side controls with vague-nudge headline, echo/laundering check, one combined 5% rule + unseen lockbox scenario, "initial instructions" as a named source.
+- Repo set up like the previous sprints (README, LICENSE, CITATION.cff, description, topics); private.
+- Running: label-leak audit against Sprint 1/2 lessons (the Sprint 2 `board.txt` issue); paper library.
