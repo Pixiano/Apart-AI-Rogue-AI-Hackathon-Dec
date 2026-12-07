@@ -256,7 +256,7 @@ Files: `explore/J1_ablations.md` (19 ablations), `explore/J2_red_team.md` (13 lo
 - **Knock-outs (J3):** placebo off and noise floor off (free re-scores; show what our controls buy over MELON / AttriGuard); system-prompt goal off (~600 calls).
 - **Add-ons (J3):** LLM-judge baseline (shares code with "ask the agent why"); honeytoken → replay trigger; AI sub-agent as operator (drop first if late).
 - **Budget warning (J1):** the "must" ablations are about 24k hosted calls (~5 h of the 100/min limit) on top of the main grid; "should" items only at 100 steps. Trim at the freeze.
-- **Two citations to verify before use:** Halpern-Pearl (overdetermination), ContextCite.
+- **Citations checked (`explore/M_citation_checks.md`):** Halpern-Pearl verified (arXiv cs/0011012; overdetermination shown via the forest-fire example; check BJPS volume/pages before citing). ContextCite = arXiv 2409.00729 (2024), venue not confirmed, cite as arXiv. Speeding rule = 350 ms/word (Conrad et al. 2017), not 300. PAN F1 numbers = one participant's self-report only.
 
 **Headline after fixes (J2):** *"For an honest full log, replay tells live operator steering from injected content and from the agent's own or standing instructions, at a fixed triage false-flag rate in sealed simulations; standing orders, laundering and environment steering are its measured blind spots."*
 
