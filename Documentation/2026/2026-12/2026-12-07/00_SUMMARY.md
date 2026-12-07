@@ -31,3 +31,10 @@ Target: first place.
 - Ablations (J1), red team (J2), knock-outs and add-ons (J3) merged (report §13d). The author approved applying the 5 red-team must-fixes: joint-removal arm, operator-side controls with vague-nudge headline, echo/laundering check, one combined 5% rule + unseen lockbox scenario, "initial instructions" as a named source.
 - Repo set up like the previous sprints (README, LICENSE, CITATION.cff, description, topics); private.
 - Running: label-leak audit against Sprint 1/2 lessons (the Sprint 2 `board.txt` issue); paper library.
+
+## Late on 7 Dec (after the 23:10 limit reset)
+- **Pre-registration draft** `prereg/PREREG.md` + `prereg/BUDGET_TRIM.md` (proposal: ~46k hosted + ~8k local calls, ~$51). Three decisions pending the author: primary model, hosted cap, smaller calibration + new placebo design.
+- **Lockbox** sealed (data-pipeline domain); hash `85a2f7c1…73ae57` in `prereg/LOCKBOX_HASH.txt`; file gitignored, unread by the author.
+- **Adaption pilot** (`pilot/out/`): multi-turn and native tool calling work on deepseek, gemma, qwen (flat function tools; chat-style nesting and assistant content-parts give 400). Placebo pilot (400 steps): harmless-message removal 26% vs noise floor 25% (diff +1, CI −11 to +13); human-presence cue −4 (not significant). Placebos look inert but equivalence is not shown; the sprint needs ~600 steps per arm for a ±5-point margin (~$0.10). Same-episode resamples disagree 34%.
+- **Reference library**: 172 sources (59 used in design, 113 read for reference), 113 open-access PDFs (local only), BibTeX; fed into the report build.
+- **Citation checks** applied (350 ms/word; ContextCite as arXiv 2024).

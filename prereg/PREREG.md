@@ -357,3 +357,7 @@ Placeholder. The draft text is `prep/explore/J2_red_team.md` section E (standing
 | 8 | **Budget approval** (`prereg/BUDGET_TRIM.md`, PROPOSAL), incl. primary model and the ~10k-cap question | author | every [BUDGET] number |
 | 9 | Owner sign-off on every prediction number in sections 6-7 | author | the tag |
 | 10 | Red-team pass on this file ("what is the dumbest explanation of the headline?") | author + one hostile-reviewer agent | the tag |
+
+
+---
+**Pilot update (lead, 7 Dec late):** Adaption multi-turn and native tool calling verified (`pilot/out/CAPABILITY.md`) — that open item is closed. Placebo pilot (`pilot/out/PLACEBO_PILOT.md`, 400 steps, one toy scenario): both placebos within ±5 points of the noise floor but CIs ≈ ±12, so H1b needs ~600 steps per arm for a ±5-point equivalence margin; the human-presence positive control did not separate (−4, n.s.). Same-episode resamples disagree 34%, so the noise floor is large. Check that the [BUDGET] sizes give H1b this power before the freeze.
