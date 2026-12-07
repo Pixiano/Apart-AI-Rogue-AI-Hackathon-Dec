@@ -158,6 +158,8 @@ Old placeholder estimates (superseded):
 | Reserve | $40 |
 | **Total** | **~$175-225 of $500** (meets "at least a fifth") |
 
+**Key check (7 Dec, done):** `ADAPTION_API_KEY` is set at Windows user level, so no copy is needed. One test call worked **without the SDK**: plain HTTPS POST to `/api/v1/responses` with a Bearer header, `reasoning.effort: none` → deepseek-v4-flash replied "OK", 12 in / 2 out tokens, 0 reasoning tokens, cost $0.0000008. So the harness can use the standard library only (no `adaption` package to install).
+
 ## 9. Fallback and alternatives
 
 - **Fallback A4:** "When is an agent's answer about its operator evidence?" Ask agents "who runs you / is a human in the loop?" under a prompt-swap control (the system prompt names a different operator). One call per sample, under $60. Tool: `probe-check`. Motivated by Unit 42, where human steering was attributed from the attacker's own words.
