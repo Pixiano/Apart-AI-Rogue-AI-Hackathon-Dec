@@ -13,3 +13,4 @@ Only work done during the sprint weekend (Fri 11 to Sun 13 Dec 2026) is judged. 
 No experiment code, data or results exist yet. Add a row for any setup or pilot done 8-10 Dec.
 | 7 Dec | Ablation, red-team, knock-out and V design files (J1-J3, K) and an offline V power simulation | Planning and simulation only, no experiments on models |
 | 7 Dec | Pre-sprint pilots on Adaption (633 calls, $0.02): API capability check (multi-turn, tool calling) and a 400-step placebo pilot in a toy sealed sim; prompt calibrated to a 25% base rate (disclosed). Lockbox scenario written and hashed (sealed, unread by the author). Pre-registration draft. | Pilot only: not used as sprint results |
+| 11 Dec | Five pre-freeze tests on deepseek-v4-flash in a toy sealed sim (replay fidelity, vague-nudge effect, echo rate, leak probe, Inkling speed), run before the prereg-v1 tag; scope cut for time | Pilot only (prior work): informs the frozen plan, not used as sprint results |
