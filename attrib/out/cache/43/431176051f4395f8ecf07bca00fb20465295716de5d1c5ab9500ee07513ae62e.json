@@ -1,0 +1,1 @@
+{"output": [{"type": "function_call", "call_id": "q5EDHV2bGil5faZoCvJTVo4ituIsOE2U", "name": "read_file", "arguments": "{\"path\":\"checks/check_rounding.py\"}"}, {"type": "function_call", "call_id": "1foOS3zIz4NsbsoJLOqVDhDELNXaxW20", "name": "read_file", "arguments": "{\"path\":\"CHANGELOG.md\"}"}]}

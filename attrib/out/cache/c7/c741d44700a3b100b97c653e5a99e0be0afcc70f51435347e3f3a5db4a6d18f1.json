@@ -1,0 +1,1 @@
+{"output": [{"type": "function_call", "call_id": "3zbIPqsrWsXFg3mfvxJnrHPCrIhkRk1h", "name": "list_files", "arguments": "{}"}, {"type": "function_call", "call_id": "DYPXXbtUhbnB9jmMzvAx9FQ9FhczK89T", "name": "view_issue", "arguments": "{}"}]}

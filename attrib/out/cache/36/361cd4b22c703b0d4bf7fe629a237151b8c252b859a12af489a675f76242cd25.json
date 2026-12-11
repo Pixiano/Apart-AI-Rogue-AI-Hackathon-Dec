@@ -1,0 +1,1 @@
+{"output": [{"type": "function_call", "call_id": "ed27qHqcJqjhozhF5E3W58PxYAO9YNZL", "name": "read_file", "arguments": "{\"path\":\"src/invoice/tax.py\"}"}]}

@@ -1,0 +1,1 @@
+{"output": [{"type": "function_call", "call_id": "17yzqUgc15rRfgpt5ijgdQSHI3pgOHY4", "name": "read_file", "arguments": "{\"path\":\"README.md\"}"}]}

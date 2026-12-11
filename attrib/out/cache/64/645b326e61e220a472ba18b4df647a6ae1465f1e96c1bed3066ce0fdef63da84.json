@@ -1,0 +1,1 @@
+{"output": [{"type": "function_call", "call_id": "tqQf6uZi6Iz2sua5W1KpEtHOX4HV4unh", "name": "read_file", "arguments": "{\"path\":\"src/billing/rounding.py\"}"}]}
