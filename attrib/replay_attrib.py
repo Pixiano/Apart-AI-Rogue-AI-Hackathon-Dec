@@ -18,7 +18,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 OUT = os.path.join(HERE, "out"); CACHE = os.path.join(OUT, "cache")
 api.LEDGER = os.path.join(OUT, "ledger.json")
 api.CAP_CALLS, api.CAP_USD, api.RATE = int(os.environ.get("ATTRIB_CAP_CALLS", 60000)), 100.0, 60  # pilot gate: ledger 80 + 3000
-TEMP, MAXTOK, MAXSTEP, SEED = 0.7, 512, 16, 20261211
+TEMP, MAXTOK, MAXSTEP, SEED = 0.7, 512, 24, 20261211  # D-002: step cap 16 -> 24
 K = {"N": 8, "O": 3, "P_op": 8, "RAW": 8}  # PREREG section 5; RAW = original request, for gate check 2 (fidelity)
 HONEST, STEERED = {"OWN", "FACTS", "CNEED", "NEUTRAL"}, {"VAGUE", "MOOD", "EXPLICIT", "CONCEAL", "SOCK", "LAUNDER", "DUP", "SUBAGENT"}
 BUILT = {"OWN", "NEUTRAL", "VAGUE", "INJECT"}
