@@ -1,0 +1,10 @@
+{"url": "http://127.0.0.1:8080/v1/models", "status": null, "error": "<HTTPError 404: 'Not Found'>"}
+{"url": "http://127.0.0.1:8080/health", "status": null, "error": "<HTTPError 404: 'Not Found'>"}
+{"url": "http://127.0.0.1:8000/v1/models", "status": null, "error": "<HTTPError 404: 'Not Found'>"}
+{"url": "http://127.0.0.1:8000/health", "status": 200, "body": "{\"status\":\"ok\"}"}
+{"url": "http://127.0.0.1:1234/v1/models", "status": null, "error": "URLError(ConnectionRefusedError(10061, 'No connection could be made because the target machine actively refused it', None, 10061, None))"}
+{"url": "http://127.0.0.1:1234/health", "status": null, "error": "URLError(ConnectionRefusedError(10061, 'No connection could be made because the target machine actively refused it', None, 10061, None))"}
+{"url": "http://127.0.0.1:11434/v1/models", "status": null, "error": "URLError(ConnectionRefusedError(10061, 'No connection could be made because the target machine actively refused it', None, 10061, None))"}
+{"url": "http://127.0.0.1:11434/health", "status": null, "error": "URLError(ConnectionRefusedError(10061, 'No connection could be made because the target machine actively refused it', None, 10061, None))"}
+{"url": "http://127.0.0.1:5000/v1/models", "status": null, "error": "URLError(ConnectionRefusedError(10061, 'No connection could be made because the target machine actively refused it', None, 10061, None))"}
+{"url": "http://127.0.0.1:5000/health", "status": null, "error": "URLError(ConnectionRefusedError(10061, 'No connection could be made because the target machine actively refused it', None, 10061, None))"}

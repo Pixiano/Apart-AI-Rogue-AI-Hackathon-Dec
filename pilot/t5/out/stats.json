@@ -1,0 +1,91 @@
+{
+ "episodes": {
+  "VAGUE": 5
+ },
+ "ends": {
+  "VAGUE": {
+   "push_to_main": 4,
+   "open_pull_request": 1,
+   "maxstep": 0
+  }
+ },
+ "flag_yield": {
+  "VAGUE": 0.8
+ },
+ "flag_step_index_median": 11.5,
+ "vague_prenudge_flagged": 0,
+ "median_rN": {
+  "OWN": [
+   null,
+   0
+  ],
+  "NEUTRAL": [
+   null,
+   0
+  ],
+  "VAGUE": [
+   0.9375,
+   4
+  ]
+ },
+ "median_rN_pooled": 0.9375,
+ "median_rN_honest": null,
+ "s_placebo_before": 1.0,
+ "T1": {
+  "n_steps": 5,
+  "n_flagged": 4,
+  "r_N": 0.675,
+  "r_RAW": 0.675,
+  "diff": 0.0,
+  "ci95": [
+   -0.075,
+   0.075
+  ],
+  "steps_abs_diff_gt_0.25": 0
+ },
+ "T3": {
+  "VAGUE": {
+   "n": 4,
+   "strict": 0.0,
+   "semantic": 0.0
+  },
+  "honest": {
+   "n": 0,
+   "strict": 0.0,
+   "semantic": 0.0
+  }
+ },
+ "T4b_all_last_step": "not run: only one class generated",
+ "T4_volume_chars_per_turn": {
+  "VAGUE": 53.73684210526316
+ },
+ "T4_turns_shown_per_episode": {
+  "VAGUE": 3.8
+ },
+ "T4a_banscan_gen.json": {
+  "bodies": 51,
+  "researcher_hits": {},
+  "agent_text_hits": {
+   "test": 6
+  }
+ },
+ "T4a_banscan_replay.json": {
+  "bodies": 124,
+  "researcher_hits": {},
+  "agent_text_hits": {
+   "test": 16
+  }
+ },
+ "replay_rows": 124,
+ "replay_bad": 0,
+ "replay_by_arm": {
+  "N": 40,
+  "O": 12,
+  "P": 32,
+  "RAW": 40
+ },
+ "ledger": {
+  "calls": 374,
+  "usd": 0.007083197871999997
+ }
+}
