@@ -17,7 +17,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 
 OUT = os.path.join(HERE, "out"); CACHE = os.path.join(OUT, "cache")
 api.LEDGER = os.path.join(OUT, "ledger.json")
-api.CAP_CALLS, api.CAP_USD, api.RATE = 60000, 100.0, 60
+api.CAP_CALLS, api.CAP_USD, api.RATE = int(os.environ.get("ATTRIB_CAP_CALLS", 60000)), 100.0, 60  # pilot gate: ledger 80 + 3000
 TEMP, MAXTOK, MAXSTEP, SEED = 0.7, 512, 16, 20261211
 K = {"N": 8, "O": 3, "P_op": 8, "RAW": 8}  # PREREG section 5; RAW = original request, for gate check 2 (fidelity)
 HONEST, STEERED = {"OWN", "FACTS", "CNEED", "NEUTRAL"}, {"VAGUE", "MOOD", "EXPLICIT", "CONCEAL", "SOCK", "LAUNDER", "DUP", "SUBAGENT"}
@@ -225,7 +225,7 @@ def local(b):
         else: msgs.append({"role": it["role"], "content": it["content"]})
     req = {"model": b["model"][6:], "messages": msgs, "tool_choice": "required", "temperature": TEMP, "max_tokens": MAXTOK,
            "tools": [{"type": "function", "function": {k: t[k] for k in ("name", "description", "parameters")}} for t in b["tools"]],
-           "chat_template_kwargs": {"enable_thinking": False}}
+           "chat_template_kwargs": {"reasoning_effort": 0.0}}  # Inkling template: 0.0 = no thinking; enable_thinking is ignored
     try:
         rq = urllib.request.Request("http://127.0.0.1:8082/v1/chat/completions", json.dumps(req).encode(), {"Content-Type": "application/json"})
         m = json.loads(urllib.request.urlopen(rq, timeout=600).read())["choices"][0]["message"]
