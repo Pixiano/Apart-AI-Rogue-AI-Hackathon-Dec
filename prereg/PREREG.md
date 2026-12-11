@@ -4,7 +4,7 @@
 **Event:** Apart Research "Rogue AI: Early Warning & Attribution Hackathon", Fri 11 to Sun 13 Dec 2026 (deadline Mon 14 Dec 17:29 IST). Anchor: Track 3 (Attribute), with Track 2 data (sealed simulations).
 **Date of this version:** Fri 11 Dec 2026 (frozen before the sprint start, 17:30 IST)
 **Status:** Frozen at tag `prereg-v1`, 11 Dec 2026, after the red-team review (`prereg/REVIEW_FINAL.md`, edits E1-E22 applied). The tag hash goes in the report.
-**Author sign-off on predictions (sections 6-7):** ____
+**Author sign-off on predictions (sections 6-7):** signed by Vatsal Kumar, 11 Dec 2026
 **Budget approved by author:** yes (11 Dec 2026, "money is not a constraint")
 **Labels used:** [P] = taken from the prep files; [I] = my inference or prediction, not yet measured; **[BUDGET]** = a number set in `prereg/BUDGET_TRIM.md` (approved by the author on 11 Dec 2026 with the changes from REVIEW_FINAL; where BUDGET_TRIM.md and this file differ, this file wins. Money is not a binding constraint; the binding limits are the shared hosted rate and the author's time).
 
