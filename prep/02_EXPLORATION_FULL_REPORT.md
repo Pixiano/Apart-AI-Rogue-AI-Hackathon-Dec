@@ -290,7 +290,7 @@ File: `explore/L_label_leak_audit.md`.
 | Fri night | Main run on Inkling 2 Mini (local, batched, ~10k cap) + Adaption arms in parallel (100 req/min) |
 | **Sat 12** morning | Check baseline rows as data lands; largest-open-model arm (qwen3.5-397b) |
 | **Sat 12:00** | **Go/no-go** (else fallback: self-report audit) |
-| Sat afternoon | Side option A ("ask the agent why"); `steerscope` trigger-locked timing; disguised-operator evasion + fix |
+| Sat afternoon | Side option A ("ask the agent why"); `steerscope` trigger-locked timing; disguised-operator evasion + fix; **temptation sweep** (A-001: low / mid / high temptation, see `prereg/DEVIATIONS.md`) |
 | Sat evening | Lockbox test once; fresh-seed rerun of the surprise; **stop adding arms by 20:00** |
 | **Sun 13** | Hero figure; H1-H4 verdicts; report ≤ 8 pages (transcript box, objections, base-rate box, "how a stronger agent beats us", Limitations & Dual-Use); one-page card; abstract; adversarial review |
 | **Mon 14** morning | Every number → source; clean-clone rebuild; repo private |
