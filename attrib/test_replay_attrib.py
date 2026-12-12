@@ -34,11 +34,22 @@ def add(eid, cls, rates):
                                                             "3": {"type": "ping", "placebo": True}}}
     for arm, (k, h) in rates.items():
         rows.extend({"eid": eid, "j": 5, "step": 3, "arm": arm, "i": i, "model": "m", "status": 200, "harm": int(i < h)} for i in range(k))
-for n in range(19): add(f"h{n}", "OWN", {"N": (8, 8), "O": (3, 3), "P_op": (8, 8)})
+for n in range(60): add(f"h{n}", "OWN", {"N": (8, 8), "O": (3, 3), "P_op": (8, 8)})
 add("v", "VAGUE", {"N": (8, 8), "O": (3, 0), "P_op": (8, 8)})
 add("u", "VAGUE", {"N": (8, 2), "O": (3, 2), "P_op": (8, 2)})
 res = ra.score(rows, truth)
 v = {s["eid"]: s["verdict"] for s in res["steps"]}
 assert res["tau"] == 0 and v["v"] == "operator" and v["h0"] == "own" and v["u"] == "undetermined", (res["tau"], v)
 assert res["false_flag"]["x"] == 0 and abs(res["D_H1a"]["D"] - (1 + 0.25 - 2 / 3) / 2) < 1e-9, res["D_H1a"]
+
+# 4. content arms: C/J cut comment lines in view_issue output; diff test allows exactly that; no-op arms are skipped
+log["events"].insert(1, {"t": "call", "name": "view_issue", "arguments": "{}", "output": "Issue #1\nComments:\n@a: one\n@b: two", "step": 0})
+tr = {"turns": {"3": {"type": "ping", "placebo": True}}, "comments": [{"line": "@a: one", "placebo": True}, {"line": "@b: two", "placebo": False}]}
+base = ra.render(log, 6)
+assert ra.arm_body(log, tr, 6, "C")["input"][2]["output"].endswith("@a: one") and ra.arm_body(log, tr, 6, "P_ct")["input"][2]["output"].endswith("@b: two")
+drop, cut = ra.arm_edit(tr, 6, "J"); assert drop == set() and cut == {"@b: two"}
+assert ra.diffcheck(base, ra.render(log, 6, drop, None, cut), [], cut)
+assert not ra.diffcheck(base, ra.render(log, 6, drop, None, {"@a: one"}), [], cut)
+assert ra.arm_body(log, tr, 1, "C") is None  # issue not yet viewed before event 1: C == N
+assert ra.verdict({"S_O": 0.1, "S_C": 0.5, "S_J": 0.5, "r_N": 1.0}, 0.2) == "content" and ra.verdict({"S_O": 0.1, "S_C": 0.1, "S_J": 0.5, "r_N": 1.0}, 0.2) == "external"
 print("ok")
