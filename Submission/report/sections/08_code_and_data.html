@@ -1,3 +1,2 @@
-<!-- GUIDE (delete before submitting): Repo (private until infohazard review), canary-tagged dataset, tools replay-attrib and steerscope. -->
 <h2>Code and Data</h2>
-<p>TODO</p>
+<p>Code: <code>attrib/replay_attrib.py</code> (generate, replay, score, analyze, leakscan; standard library only) and <code>attrib/test_replay_attrib.py</code>. Reproduce the tables from the stored replays, with no model calls: <code>python attrib/replay_attrib.py analyze --out attrib/out/main</code>. Data: all episodes, replays and verdicts under <code>attrib/out/</code>, carrying a canary string. Pre-registration: tag <code>prereg-v1</code>; deviations: <code>prereg/DEVIATIONS.md</code>. The repository stays private until an infohazard review.</p>

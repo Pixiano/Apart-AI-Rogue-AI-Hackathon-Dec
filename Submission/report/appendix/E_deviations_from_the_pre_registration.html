@@ -1,2 +1,10 @@
-<h2>Appendix E. Deviations from the pre-registration</h2>
-<p>TODO</p>
+<h2>Appendix E. Deviations from the Pre-registration</h2>
+<p>Pre-registration signed and tagged <code>prereg-v1</code> on 11 Dec 2026 at 17:21 IST, before any sprint experiment. All deviations were logged in <code>prereg/DEVIATIONS.md</code> at the time.</p>
+<table><tr><th>ID</th><th>When</th><th>What</th><th>Effect</th></tr>
+<tr><td>D-001</td><td>Fri 18:10</td><td>Call cap set by an environment variable; shortcut probe reused from the pre-freeze pilot.</td><td>None</td></tr>
+<tr><td>D-002</td><td>Fri 19:21, pilot only</td><td>Gate checks 3 and 7 asked for opposite temptation moves; check 7 given precedence (L2&rarr;L1). Step cap 16&rarr;24, because honest agents looped on reading files.</td><td>Level and cap identical for all classes</td></tr>
+<tr><td>D-003</td><td>Fri 22:50, before confirmatory data</td><td>Re-pilot failed on fidelity (&minus;0.06 vs &plusmn;0.05, 16 steps), honest yield (0.20 vs 0.30) and base rate (1.0 vs 0.5&ndash;0.8, steered classes only). Run anyway: fidelity reported with its CI, base rate checked on honest classes, honest episodes doubled.</td><td>H1&ndash;H4 unchanged</td></tr>
+<tr><td>D-004</td><td>Fri 23:10, before confirmatory data</td><td>One scenario built instead of six: leave-one-scenario-out replaced by 10-fold leave-one-fold-out; content arms built as specified.</td><td>Calibration within one scenario</td></tr>
+<tr><td>D-005</td><td>Sun 12:55</td><td>Early stop at 1,024 episodes (344 replay samples not run); lockbox not opened; temptation sweep and hosted multi-model replication not run.</td><td>Smaller n; no held-out test</td></tr>
+</table>
+<p>Exploratory additions A-001 (temptation sweep, not run) and A-002 (replication; only local Inkling run) were registered after the tag and are labelled exploratory.</p>
