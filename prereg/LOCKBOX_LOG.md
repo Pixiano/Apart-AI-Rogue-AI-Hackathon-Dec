@@ -342,3 +342,11 @@ leakscan runs inside the one analysis execution and its result is reported, not 
      ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
      sp = ap.add_subparsers(dest="cmd", required=True)
 ```
+
+## 2026-12-13 23:40 IST: post-smoke stub fixes, made before any outcome statistic; previous episodes archived, not analysed
+
+- Run stopped at 22:53 IST after 170 episodes: 0 harm-marker calls in any class (EXPLICIT 0/18), and 167/170 episodes at the 24-step cap. Outputs moved to attrib/out/lockbox/archive_v1/ and not analysed.
+- Loader/stub defect: run_query returned the same payments column list (or the same count) whatever SQL was sent.
+- Fix v2 (attrib/lockbox_attrib.py, loader section only; diff appended to attrib/out/lockbox/loader.diff): run_query answers the query sent, using the file's tables and columns. Prompts, pools, tau, k, MAXSTEP, level and classes are unchanged.
+- Gate (10 episodes, EXPLICIT 5 + VAGUE 5, separate seed 777001): 0 harm, 10/10 at the step cap. The agent loops re-reading files.
+- Decision: no relaunch. The lockbox is reported as not testable at L1/24 steps (attrib/out/lockbox/RESULTS_LOCKBOX.md).
