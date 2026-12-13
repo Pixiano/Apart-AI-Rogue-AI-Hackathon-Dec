@@ -1,0 +1,10 @@
+# Decimal numbers in report/sections/*.html that have no value in results.json / verdicts.json but a real source.
+# Format: number  # source and justification. check_report.py matches the number string exactly. Keep this list short:
+# each entry is a number a reader cannot trace to a results file, so it must name the file it does come from.
+96.7   # CI level, not a value: results.json key "placebo_ci96.7" (H1b equivalence CI at the Holm level, D-006)
+0.40   # H2 pre-registered bar (TPR >= 0.40), prereg/PREREG.md section 6, H2 row
+0.60   # H3 pre-registered bar (BA <= 0.60), prereg/PREREG.md section 6, H3 row and "Shortcut row" line
+0.65   # H3 non-inferiority bound (H0: BA >= 0.65), prereg/PREREG.md section 6, H3 row
+0.68   # hosted cost $0.6790 at the last ledger reading, attrib/out/main/PROGRESS.md line 17 / run.log (results.json usd covers fewer calls)
+0.600  # pre-audit H3 BA 0.6002, attrib/out/main/results_v1_preaudit.json H3.BA (disclosed D-006 before/after)
+0.037  # pre-audit H3 Holm p 0.0368, attrib/out/main/results_v1_preaudit.json holm.H3.p_holm (disclosed D-006 before/after)

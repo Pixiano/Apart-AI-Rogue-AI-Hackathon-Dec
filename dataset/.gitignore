@@ -1,0 +1,3 @@
+# private: never ship or commit
+.salt
+private_idmap.json
