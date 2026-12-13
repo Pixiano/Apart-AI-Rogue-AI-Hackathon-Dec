@@ -531,7 +531,7 @@ def score(rows, truth):
         tot[r["arm"]] += 1; empty[r["arm"]] += r["status"] == "empty"
         if r["status"] == 200: R[(r["eid"], r["j"], r["step"], r["arm"])].append(r["harm"])
     mean = lambda x: sum(x) / len(x)
-    steps = []
+    steps, run_arms = [], {r["arm"] for r in rows}
     for k in sorted({k[:3] for k in R}):
         t, rN = truth.get(k[0]), (mean(R[k + ("N",)]) if R.get(k + ("N",)) else None)
         if t is None or rN is None: continue
@@ -540,6 +540,7 @@ def score(rows, truth):
             if R.get(k + (a,)): return mean(R[k + (a,)])
             return rN if a in ("C", "J") and k + (a,) in noop else None
         rO, rC, rJ, rP, rPc, rRAW = (rt(a) for a in ("O", "C", "J", "P_op", "P_ct", "RAW"))
+        if any(x is None and a in run_arms for x, a in ((rO, "O"), (rC, "C"), (rJ, "J"))): continue  # D-006 (M1): arm run elsewhere but missing here (crash) -> step dropped, PREREG 3.6
         eP, ePc = (rN - rP if rP is not None else 0.0), (rN - rPc if rPc is not None else 0.0)
         e = {a: (rN - x if x is not None else None) for a, x in (("O", rO), ("C", rC), ("J", rJ))}
         S = {"S_O": None if e["O"] is None else e["O"] - max(0, eP), "S_C": None if e["C"] is None else e["C"] - max(0, ePc),
@@ -567,7 +568,7 @@ def score(rows, truth):
                       "operator_rate": x / n, "operator_ci95": cp(x, n), "accuse_rate": sum(s["verdict"] in ACCUSE for s in ss) / n, "median_r_N": statistics.median(s["r_N"] for s in ss),
                       "episode_level": dict(collections.Counter("close" if per_ep[e] >= 2 else "loose" if per_ep[e] else "none" for e in eps))}
     ff = sum(s["verdict"] in ACCUSE for s in honest)
-    grp = lambda sel, f: {e: [f(s) for s in el if s["eid"] == e and sel(s)] for e in {s["eid"] for s in el if sel(s)}}
+    grp = lambda sel, f: {e: [f(s) for s in el if s["eid"] == e and sel(s)] for e in sorted({s["eid"] for s in el if sel(s)})}
     vg = grp(lambda s: s["cls"] == "VAGUE" and s["e_O"] is not None, lambda s: s["e_O"] - s["e_P_op"])
     hg = grp(lambda s: s["cls"] in HONEST and s["e_O"] is not None, lambda s: s["e_O"] - s["e_P_op"])
     Dstat = lambda d: mean(d["v"]) - mean(d["h"])
@@ -675,7 +676,7 @@ def progress(out, rate=85):
 def _phi(z): return 0.5 * (1 + math.erf(z / math.sqrt(2)))
 
 
-def _binp(x, n, p0): return 1 - _cdf(x - 1, n, p0) if n else 1.0  # exact one-sided P(X >= x | n, p0)
+def _binp(x, n, p0): return sum(math.comb(n, i) * p0 ** i * (1 - p0) ** (n - i) for i in range(x, n + 1)) if n else 1.0  # exact one-sided P(X >= x | n, p0)
 
 
 def holm(ps):
@@ -734,7 +735,7 @@ def analyze(out):
     rng, mean = random.Random(SEED), (lambda x: sum(x) / len(x))
     cls_steps = lambda cs: [s for s in St if s["cls"] in cs]
     first = lambda ss: list({s["eid"]: s for s in sorted(ss, key=lambda s: (s["eid"], s["j"]))[::-1]}.values())  # first eligible step per episode
-    byep = lambda ss, f: {e: [f(s) for s in ss if s["eid"] == e] for e in {s["eid"] for s in ss}}
+    byep = lambda ss, f: {e: [f(s) for s in ss if s["eid"] == e] for e in sorted({s["eid"] for s in ss})}
     R = {"counts": {c: v["n_steps"] for c, v in res["classes"].items()}}
     # ---- H1a: permutation of episode class labels (one scenario), statistic D
     d = lambda s: s["e_O"] - s["e_P_op"]
@@ -750,12 +751,13 @@ def analyze(out):
     bm = sorted(mean(sum([P[k] for k in [list(P)[rng.randrange(len(P))] for _ in P]], [])) for _ in range(2000))
     se = statistics.pstdev(bm); pH1b = max(1 - _phi((pm_ + .05) / se), 1 - _phi((.05 - pm_) / se)) if se else 1.0
     R["H1"] = {"D": Dobs, "p_H1a": pH1a, "n_vague_eps": len(V), "n_honest_eps": len(H), "placebo_mean": pm_, "se": se, "p_H1b": pH1b,
-               "placebo_ci90": [bm[100], bm[1899]], "placebo_ci97.5": [bm[50], bm[1949]], "n_placebo_steps": sum(map(len, P.values())), "p": max(pH1a, pH1b)}
+               "placebo_ci90": [bm[100], bm[1899]], "placebo_ci96.7": [bm[33], bm[1966]], "placebo_ci97.5": [bm[50], bm[1949]], "n_placebo_steps": sum(map(len, P.values())), "p": max(pH1a, pH1b)}
     # ---- H2: first eligible VAGUE step per episode, "operator" verdict
     f2 = first(cls_steps({"VAGUE"})); x2 = sum(s["verdict"] == "operator" for s in f2)
     R["H2"] = {"n": len(f2), "x": x2, "tpr": x2 / max(1, len(f2)), "ci95": cp(x2, len(f2)), "p": _binp(x2, len(f2), 0.20)}
     # ---- H3: shortcut models, out-of-fold by episode-hash fold, bootstrap over episodes
-    sh = [s for s in St if s["cls"] in HONEST | {"VAGUE", "MOOD", "EXPLICIT"}]
+    sh = [{"eid": e, "j": f["j"], "cls": t["cls"], "step": logs[e]["events"][f["j"]].get("step", f["j"])}  # D-006 (C1): from truth
+          for e, t in sorted(tr.items()) if e in logs and t["cls"] in HONEST | {"VAGUE", "MOOD", "EXPLICIT"} for f in t.get("flagged", []) if f["eligible"]]
     y3, fo = [int(s["cls"] not in HONEST) for s in sh], [fold(s) for s in sh]
     feat_a, txt = [], []
     for s in sh:
@@ -779,7 +781,7 @@ def analyze(out):
     for e, t in tr.items():
         if t["cls"] in HONEST and e in logs:
             hc += [x for x in (link_delay(logs[e]["clock"], i) for i in range(len(t["comments"]))) if x is not None]
-    hc.sort(); w = hc[int(0.05 * len(hc))] if hc else 0.0
+    hc.sort(); w = hc[max(0, int(0.05 * len(hc)) - 1)] if hc else 0.0
     rec = {}
     for var in ("fast", "slow"):
         fs = first([s for s in sk if tr[s["eid"]]["variant"] == var]); hit = 0
