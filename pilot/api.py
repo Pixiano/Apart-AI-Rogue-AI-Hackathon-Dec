@@ -3,7 +3,7 @@ import json, os, time, urllib.request, urllib.error, threading
 
 URL = "https://api.prod.adaptionlabs.ai/api/v1/responses"
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out")
-LEDGER = os.path.join(OUT, "ledger.json")  # persistent call/cost counter across scripts
+LEDGER = os.environ.get("API_LEDGER") or os.path.join(OUT, "ledger.json")  # per-run ledger avoids the unlocked cross-process race (VERIFY.md)  # persistent call/cost counter across scripts
 CAP_CALLS, CAP_USD = 3000, 3.0
 RATE = 80  # requests/min
 _lock = threading.Lock()
@@ -17,7 +17,11 @@ class CapHit(Exception):
 def _ledger():
     if os.path.exists(LEDGER):
         with open(LEDGER) as f:
-            return json.load(f)
+            txt = f.read()
+        try:
+            return json.JSONDecoder().raw_decode(txt.strip())[0]  # tolerate trailing junk from a torn write
+        except ValueError:
+            return {"calls": 0, "usd": 0.0}
     return {"calls": 0, "usd": 0.0}
 
 
