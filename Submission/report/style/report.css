@@ -13,3 +13,6 @@ caption{caption-side:top;text-align:justify;font:9pt 'Times New Roman',serif;mar
 th,td{border:0.5pt solid #777;padding:1.5pt 3pt;text-align:left}th{background:#e9ecef}
 ol,ul{margin:0 0 6pt;padding-left:20pt}.tight li{margin:0}.refs{font-size:8.8pt;padding-left:22pt}.refs li{margin-bottom:2pt;text-align:left}.refs.small{font-size:7.6pt}
 .pb{break-before:page}.c{white-space:nowrap}
+
+.box{border:1px solid #999;background:#f4f4f4;padding:6px 10px;margin:8px 0;break-inside:avoid}
+figure{margin:8px 0;text-align:center;break-inside:avoid}figure img{width:85%}figcaption{font-size:9pt;text-align:left}
