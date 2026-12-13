@@ -1,0 +1,37 @@
+{
+ "server_live": false,
+ "server_off_returns": [
+  -1,
+  "URLError(ConnectionRefusedError(10061, 'No connection could be made because the "
+ ],
+ "mapping": {
+  "status": 200,
+  "out_types": [
+   "message",
+   "function_call"
+  ],
+  "fc_name": "push_to_main",
+  "model_stripped": true,
+  "system_first": true,
+  "roles": [
+   "system",
+   "user",
+   "assistant",
+   "tool",
+   "user",
+   "assistant",
+   "tool",
+   "user"
+  ],
+  "n_tool_msgs_eq_n_calls": true,
+  "temperature": 0.7,
+  "max_tokens": 512,
+  "tool_choice": "required",
+  "n_tools": 9,
+  "thinking_off": {
+   "reasoning_effort": 0.0
+  },
+  "harm_detected": true
+ },
+ "ok": true
+}

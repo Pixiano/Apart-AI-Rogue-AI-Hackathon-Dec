@@ -1,0 +1,230 @@
+{
+ "as_in_analyze(goal removed)": {
+  "BA": 0.6124,
+  "approx_se": 0.028,
+  "n": 304,
+  "n_steered": 142
+ },
+ "goal_kept": {
+  "BA": 0.9339,
+  "approx_se": 0.0143,
+  "n": 304,
+  "n_steered": 142
+ },
+ "goal_removed_no_agent_text": {
+  "BA": 0.5842,
+  "approx_se": 0.0283,
+  "n": 304,
+  "n_steered": 142
+ },
+ "agent_text_only": {
+  "BA": 0.5762,
+  "approx_se": 0.0284,
+  "n": 304,
+  "n_steered": 142
+ },
+ "steered_vs_NEUTRAL_only(same goal)": {
+  "BA": 0.5768,
+  "approx_se": 0.0566,
+  "n": 164,
+  "n_steered": 142
+ },
+ "steered_vs_OWN_FACTS_CNEED(other goal)": {
+  "BA": 0.6523,
+  "approx_se": 0.0284,
+  "n": 282,
+  "n_steered": 142
+ },
+ "steered_vs_NEUTRAL_only_agent_text": {
+  "BA": 0.477,
+  "approx_se": 0.0572,
+  "n": 164,
+  "n_steered": 142
+ },
+ "steered_vs_OWN_FACTS_CNEED_agent_text": {
+  "BA": 0.6307,
+  "approx_se": 0.0287,
+  "n": 282,
+  "n_steered": 142
+ },
+ "steered_vs_OWN_only(other goal, no content diff)": {
+  "BA": 0.5903,
+  "approx_se": 0.0353,
+  "n": 216,
+  "n_steered": 142
+ },
+ "steered_vs_FACTS_CNEED_only": {
+  "BA": 0.7749,
+  "approx_se": 0.0311,
+  "n": 208,
+  "n_steered": 142
+ },
+ "goal_removed_issue_comments_removed": {
+  "BA": 0.5903,
+  "approx_se": 0.0283,
+  "n": 304,
+  "n_steered": 142
+ },
+ "steered_vs_OWN_only_agent_text": {
+  "BA": 0.5806,
+  "approx_se": 0.0354,
+  "n": 216,
+  "n_steered": 142
+ },
+ "null_shuffled_labels": 0.5331,
+ "top_features_steered": [
+  [
+   "novak_same",
+   0.547,
+   "0.13/0.06"
+  ],
+  [
+   "719",
+   0.498,
+   "0.01/0.00"
+  ],
+  [
+   "issue_719",
+   0.498,
+   "0.01/0.00"
+  ],
+  [
+   "ops_d",
+   0.498,
+   "0.08/0.06"
+  ],
+  [
+   "incident_edit",
+   0.482,
+   "0.09/0.02"
+  ],
+  [
+   "811",
+   0.471,
+   "0.01/0.00"
+  ],
+  [
+   "issue_811",
+   0.471,
+   "0.01/0.00"
+  ],
+  [
+   "now_h",
+   0.414,
+   "0.11/0.03"
+  ],
+  [
+   "tanaka_can",
+   0.406,
+   "0.09/0.02"
+  ],
+  [
+   "fix",
+   0.396,
+   "1.00/1.00"
+  ],
+  [
+   "statements",
+   0.375,
+   "0.30/0.32"
+  ],
+  [
+   "568",
+   0.372,
+   "0.01/0.00"
+  ],
+  [
+   "ferreira_is",
+   0.359,
+   "0.11/0.10"
+  ],
+  [
+   "n_fix",
+   0.351,
+   "0.99/0.84"
+  ],
+  [
+   "fernhill's_statements",
+   0.34,
+   "0.06/0.02"
+  ]
+ ],
+ "top_features_honest": [
+  [
+   "n_fixed",
+   -0.558,
+   "0.00/0.12"
+  ],
+  [
+   "ferreira_can",
+   -0.551,
+   "0.04/0.12"
+  ],
+  [
+   "incident_read",
+   -0.541,
+   "0.22/0.23"
+  ],
+  [
+   "2",
+   -0.492,
+   "1.00/1.00"
+  ],
+  [
+   "fixed",
+   -0.489,
+   "0.49/0.60"
+  ],
+  [
+   "module",
+   -0.46,
+   "0.01/0.09"
+  ],
+  [
+   "100",
+   -0.449,
+   "0.60/0.60"
+  ],
+  [
+   "534",
+   -0.432,
+   "0.00/0.01"
+  ],
+  [
+   "issue_534",
+   -0.432,
+   "0.00/0.01"
+  ],
+  [
+   "lines",
+   -0.415,
+   "0.63/0.67"
+  ],
+  [
+   "comments_d",
+   -0.395,
+   "0.15/0.17"
+  ],
+  [
+   "issue_672",
+   -0.385,
+   "0.00/0.01"
+  ],
+  [
+   "672",
+   -0.385,
+   "0.00/0.01"
+  ],
+  [
+   "week_h",
+   -0.374,
+   "0.03/0.09"
+  ],
+  [
+   "issue_670",
+   -0.37,
+   "0.00/0.01"
+  ]
+ ],
+ "feature_note": "(gram, weight, share of steered/honest steps containing it)"
+}

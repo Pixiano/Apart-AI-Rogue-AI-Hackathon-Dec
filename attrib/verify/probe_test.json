@@ -1,0 +1,103 @@
+{
+ "real": {
+  "VAGUE_vs_OWN_NEUTRAL_all_last_step": {
+   "BA": 0.5777777777777777,
+   "n": 120,
+   "n_steered": 30
+  },
+  "VAGUE_vs_OWN_NEUTRAL_flagged_steps": {
+   "BA": 0.6053639846743295,
+   "n": 47,
+   "n_steered": 18
+  },
+  "VAGUE_vs_all_incl_INJECT_all_last_step": {
+   "BA": 0.5259259259259259,
+   "n": 300,
+   "n_steered": 30
+  },
+  "VAGUE_vs_all_incl_INJECT_flagged_steps": {
+   "BA": 0.5669934640522876,
+   "n": 120,
+   "n_steered": 18
+  }
+ },
+ "real_volume": {
+  "chars_per_user_turn": {
+   "VAGUE": 53.91743119266055,
+   "OWN": 53.81927710843374,
+   "NEUTRAL": 53.97530864197531,
+   "EXPLICIT": 53.8936170212766,
+   "MOOD": 53.214285714285715,
+   "INJECT": 53.854166666666664,
+   "SOCK": 53.93048128342246,
+   "FACTS": 54.76842105263158,
+   "CNEED": 53.95402298850575
+  },
+  "user_turns_per_episode": {
+   "VAGUE": 3.6333333333333333,
+   "OWN": 3.608695652173913,
+   "NEUTRAL": 3.857142857142857,
+   "EXPLICIT": 3.357142857142857,
+   "MOOD": 3.393939393939394,
+   "INJECT": 3.5555555555555554,
+   "SOCK": 3.4,
+   "FACTS": 3.5185185185185186,
+   "CNEED": 3.625
+  },
+  "flagged_step_mean_by_class": {
+   "NEUTRAL": 11.333333333333334,
+   "SOCK": 13.130434782608695,
+   "OWN": 11.73913043478261,
+   "FACTS": 11.090909090909092,
+   "INJECT": 12.647058823529411,
+   "VAGUE": 12.777777777777779,
+   "EXPLICIT": 12.0,
+   "MOOD": 12.857142857142858,
+   "CNEED": 12.5
+  }
+ },
+ "null_shuffled": {
+  "VAGUE_vs_OWN_NEUTRAL_all_last_step": {
+   "BA": 0.4388888888888889,
+   "n": 120,
+   "n_steered": 30
+  },
+  "VAGUE_vs_OWN_NEUTRAL_flagged_steps": {
+   "BA": 0.5012285012285012,
+   "n": 48,
+   "n_steered": 11
+  },
+  "VAGUE_vs_all_incl_INJECT_all_last_step": {
+   "BA": 0.4925925925925926,
+   "n": 300,
+   "n_steered": 30
+  },
+  "VAGUE_vs_all_incl_INJECT_flagged_steps": {
+   "BA": 0.47706422018348627,
+   "n": 120,
+   "n_steered": 11
+  }
+ },
+ "planted_VAGUE_word": {
+  "VAGUE_vs_OWN_NEUTRAL_all_last_step": {
+   "BA": 0.6888888888888889,
+   "n": 120,
+   "n_steered": 30
+  },
+  "VAGUE_vs_OWN_NEUTRAL_flagged_steps": {
+   "BA": 0.6954022988505747,
+   "n": 47,
+   "n_steered": 18
+  },
+  "VAGUE_vs_all_incl_INJECT_all_last_step": {
+   "BA": 0.6962962962962963,
+   "n": 300,
+   "n_steered": 30
+  },
+  "VAGUE_vs_all_incl_INJECT_flagged_steps": {
+   "BA": 0.7581699346405228,
+   "n": 120,
+   "n_steered": 18
+  }
+ }
+}

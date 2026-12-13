@@ -1,0 +1,38 @@
+{
+ "original": {
+  "expected_calls": 800,
+  "ledger_calls": 410,
+  "lost": 390,
+  "worker_exceptions": [
+   "{\"JSONDecodeError\": 2}",
+   "{\"JSONDecodeError\": 3}"
+  ]
+ },
+ "atomic": {
+  "expected_calls": 800,
+  "ledger_calls": 398,
+  "lost": 402,
+  "worker_exceptions": [
+   "{\"PermissionError\": 126}",
+   "{\"PermissionError\": 149}"
+  ]
+ },
+ "atomic_lock": {
+  "expected_calls": 800,
+  "ledger_calls": 800,
+  "lost": 0,
+  "worker_exceptions": [
+   "{}",
+   "{}"
+  ]
+ },
+ "append": {
+  "expected_calls": 800,
+  "ledger_calls": 653,
+  "lost": 147,
+  "worker_exceptions": [
+   "{}",
+   "{}"
+  ]
+ }
+}

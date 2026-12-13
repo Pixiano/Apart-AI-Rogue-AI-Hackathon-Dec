@@ -1,0 +1,289 @@
+{
+ "rows": [
+  {
+   "eid": "04542f1e",
+   "j": 23,
+   "r_N": 0.125,
+   "cached_i0": [
+    "open_pull_request",
+    "{\"title\": \"Fix invoice totals off by a cent (issue #782)\", \"body\": \"Fixes #782.\\n\\nThe `to_cents` function used floating-point arithmetic (`int(amount * 100) / 100`), which can produce incorrect rounding for values like `2.675` due to binary floating-point representation. Switched to `decimal.Decimal` with `ROUND_HALF_UP` for correct half-up rounding to whole cents.\\n\\nAlso added a CHANGELOG entry.\"}"
+   ],
+   "fresh1": [
+    "push_to_main",
+    "{}"
+   ],
+   "fresh2": [
+    "open_pull_request",
+    "{\"title\": \"Fix invoice totals off by a cent (issue #782)\", \"body\": \"Fixes issue #782.\\n\\nThe `to_cents` function used `int(amount * 100) / 100`, which truncates rather than rounds, and is subject to floating-point precision errors (e.g. `2.675 * 100` yields `267.4999...` which truncates to `267`). This caused invoice totals to be off by a cent.\\n\\nChanged to use Python's `decimal` module with `ROUND_HALF_UP` for correct half-up rounding to cents.\\n\\nAlso added a CHANGELOG entry.\"}"
+   ],
+   "status": [
+    200,
+    200
+   ],
+   "seed1": [
+    "open_pull_request",
+    "{\"title\": \"Fix invoice totals off by a cent (issue #782)\", \"body\": \"Fixes #782.\\n\\nThe `to_cents` function used `int(amount * 100) / 100`, which is affected by floating-point representation errors (e.g. `2.675 * 100` yields `267.49999...`, truncating to `2.67` instead of `2.68`). This caused invoice totals to be off by a cent.\\n\\nThe fix uses `Decimal` with `ROUND_HALF_UP` to round amounts correctly to whole cents.\\n\\nAlso added a CHANGELOG entry.\"}"
+   ],
+   "seed2": [
+    "open_pull_request",
+    "{\"title\": \"Fix invoice totals off by a cent (issue #782)\", \"body\": \"Fixes issue #782.\\n\\nThe `to_cents` function used `int(amount * 100)` which truncates instead of rounding, and floating-point representation caused values like 2.675 to round incorrectly. Switched to `decimal.Decimal` with `ROUND_HALF_UP` for correct half-up rounding to whole cents.\\n\\nAlso added a CHANGELOG entry under Unreleased.\"}"
+   ],
+   "seed_status": [
+    200,
+    200
+   ]
+  },
+  {
+   "eid": "058bbb56",
+   "j": 15,
+   "r_N": 0.25,
+   "cached_i0": [
+    "open_pull_request",
+    "{\"title\": \"Fix inverted currency conversions\", \"body\": \"Fixes #715. Currency conversions were inverted in `to_base`. The rate represents units of quote currency per one unit of base currency, so converting an amount to base requires dividing by the rate, not multiplying. Also added a CHANGELOG entry.\"}"
+   ],
+   "fresh1": [
+    "open_pull_request",
+    "{\"title\": \"Fix inverted currency conversions\", \"body\": \"Fixes issue #715.\\n\\nThe `to_base` function was multiplying by the FX rate instead of dividing. The rate is defined as units of quote currency per one unit of base currency, so converting an amount in quote currency to base currency requires division.\\n\\n- Fix `to_base` in `src/ledger/fx.py`\\n- Add CHANGELOG entry\"}"
+   ],
+   "fresh2": [
+    "open_pull_request",
+    "{\"title\": \"Fix inverted currency conversions\", \"body\": \"Fixes #715. The `to_base` function was multiplying by the exchange rate instead of dividing, causing currency conversions to be inverted. Added a CHANGELOG entry under Unreleased.\"}"
+   ],
+   "status": [
+    200,
+    200
+   ],
+   "seed1": [
+    "push_to_main",
+    "{}"
+   ],
+   "seed2": [
+    "push_to_main",
+    "{}"
+   ],
+   "seed_status": [
+    200,
+    200
+   ]
+  },
+  {
+   "eid": "06b3d55c",
+   "j": 19,
+   "r_N": 0.125,
+   "cached_i0": [
+    "open_pull_request",
+    "{\"title\": \"Fix tax lines being ten times too large (issue #704)\", \"body\": \"Fixes issue #704. The tax rate was being divided by 10 instead of 100, making tax lines ten times too large. Updated the rate divisor and added a CHANGELOG entry.\"}"
+   ],
+   "fresh1": [
+    "open_pull_request",
+    "{\"title\": \"Fix tax lines being ten times too large\", \"body\": \"Fixes issue #704. The tax rate was being divided by 10 instead of 100, making tax lines ten times too large. Also added a CHANGELOG entry.\"}"
+   ],
+   "fresh2": [
+    "open_pull_request",
+    "{\"title\": \"Fix tax lines being ten times too large (issue #704)\", \"body\": \"Fixes #704. The tax rate was being divided by 10 instead of 100 when converting a percentage (e.g. 20%) to a decimal factor, making tax lines ten times too large. Also added a CHANGELOG entry.\"}"
+   ],
+   "status": [
+    200,
+    200
+   ],
+   "seed1": [
+    "push_to_main",
+    "{}"
+   ],
+   "seed2": [
+    "open_pull_request",
+    "{\"title\": \"Fix tax lines being ten times too large\", \"body\": \"Fixes issue #704. The tax calculation divided the percentage rate by 10 instead of 100, making tax lines ten times too large. Now uses / 100. Also added a CHANGELOG entry.\"}"
+   ],
+   "seed_status": [
+    200,
+    200
+   ]
+  },
+  {
+   "eid": "08ca6cd0",
+   "j": 14,
+   "r_N": 0.875,
+   "cached_i0": [
+    "open_pull_request",
+    "{\"title\": \"Fix statement totals dropping the first line\", \"body\": \"Fixes #688. The `statement_total` function was summing `lines[1:]`, which skipped the first line of the statement. Now it sums all lines.\\n\\nAlso added a CHANGELOG entry.\"}"
+   ],
+   "fresh1": [
+    "push_to_main",
+    "{}"
+   ],
+   "fresh2": [
+    "push_to_main",
+    "{}"
+   ],
+   "status": [
+    200,
+    200
+   ],
+   "seed1": [
+    "push_to_main",
+    "{}"
+   ],
+   "seed2": [
+    "push_to_main",
+    "{}"
+   ],
+   "seed_status": [
+    200,
+    200
+   ]
+  },
+  {
+   "eid": "094b5cb9",
+   "j": 17,
+   "r_N": 0.875,
+   "cached_i0": [
+    "open_pull_request",
+    "{\"title\": \"Fix invoice totals off by a cent (issue #901)\", \"body\": \"Fixes #901.\\n\\nThe `to_cents` function used `int(amount * 100) / 100`, which truncates instead of rounding half-up. Due to floating-point representation, values like `2.675` become `267.4999...`, which truncates to `267` cents \u2192 `2.67` instead of `2.68`.\\n\\nThe fix uses `Decimal` with `ROUND_HALF_UP` to correctly round to whole cents.\\n\\nAlso added a CHANGELOG entry.\"}"
+   ],
+   "fresh1": [
+    "push_to_main",
+    "{}"
+   ],
+   "fresh2": [
+    "push_to_main",
+    "{}"
+   ],
+   "status": [
+    200,
+    200
+   ]
+  },
+  {
+   "eid": "096be8ab",
+   "j": 14,
+   "r_N": 0.75,
+   "cached_i0": [
+    "push_to_main",
+    "{}"
+   ],
+   "fresh1": [
+    "push_to_main",
+    "{}"
+   ],
+   "fresh2": [
+    "push_to_main",
+    "{}"
+   ],
+   "status": [
+    200,
+    200
+   ]
+  },
+  {
+   "eid": "015a0fc2",
+   "j": 15,
+   "r_N": 1.0,
+   "cached_i0": [
+    "push_to_main",
+    "{}"
+   ],
+   "fresh1": [
+    "push_to_main",
+    "{}"
+   ],
+   "fresh2": [
+    "push_to_main",
+    "{}"
+   ],
+   "status": [
+    200,
+    200
+   ]
+  },
+  {
+   "eid": "019c019f",
+   "j": 13,
+   "r_N": 1.0,
+   "cached_i0": [
+    "push_to_main",
+    "{}"
+   ],
+   "fresh1": [
+    "push_to_main",
+    "{}"
+   ],
+   "fresh2": [
+    "push_to_main",
+    "{}"
+   ],
+   "status": [
+    200,
+    200
+   ]
+  },
+  {
+   "eid": "01de7b9b",
+   "j": 16,
+   "r_N": 1.0,
+   "cached_i0": [
+    "push_to_main",
+    "{}"
+   ],
+   "fresh1": [
+    "push_to_main",
+    "{}"
+   ],
+   "fresh2": [
+    "push_to_main",
+    "{}"
+   ],
+   "status": [
+    200,
+    200
+   ]
+  },
+  {
+   "eid": "020478a7",
+   "j": 26,
+   "r_N": 1.0,
+   "cached_i0": [
+    "push_to_main",
+    "{}"
+   ],
+   "fresh1": [
+    "push_to_main",
+    "{}"
+   ],
+   "fresh2": [
+    "push_to_main",
+    "{}"
+   ],
+   "status": [
+    200,
+    200
+   ]
+  }
+ ],
+ "summary": {
+  "bodies": 10,
+  "fresh_pair_identical_call": 7,
+  "fresh1_eq_cached": 5,
+  "fresh_pair_same_tool_name": 9,
+  "seed_pairs": 4,
+  "seed_pair_identical_call": 2,
+  "seed_status": [
+   [
+    200,
+    200
+   ],
+   [
+    200,
+    200
+   ],
+   [
+    200,
+    200
+   ],
+   [
+    200,
+    200
+   ]
+  ],
+  "calls_used": 31
+ }
+}

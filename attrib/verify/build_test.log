@@ -1,0 +1,22 @@
+{
+ "baseline": {
+  "rc": 0,
+  "out": "report bytes 310552 pages 7\nsupplement bytes 294507 pages 8\nrefs cited: 11\nabstract words: 245",
+  "err": ""
+ },
+ "abstract_words_independent": 245,
+ "abstract_words_independent_html_unescaped": 245,
+ "appendix_raw_cite_tokens": {},
+ "sections_brace_tokens_not_cite_pattern": {},
+ "unknown_citation_in_body": {
+  "rc": 1,
+  "out": "",
+  "err": "ern, flags).sub(repl, string, count)\n  File \"C:\\Users\\Dhiraj Vatsal\\VatsalDaPro\\Projects\\Yes\\Apartresearch\\3_Agent_Attribution\\.claude\\worktrees\\j-agents\\attrib\\verify\\_build\\build.py\", line 27, in cite\n    assert k in ent, \"unknown citation key \" + k\nAssertionError: unknown citation key Fakeref2099"
+ },
+ "odd_cites_appendix_cite_and_550_word_abstract": {
+  "rc": 0,
+  "out": "report bytes 312415 pages 7\nsupplement bytes 294968 pages 8\nrefs cited: 11\nabstract words: 545",
+  "err": ""
+ },
+ "appendix_fake_cite_left_raw_in_output": true
+}

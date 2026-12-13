@@ -526,9 +526,10 @@ def boot(groups, stat, n=2000):
 
 def score(rows, truth):
     R, tot, empty, noop = collections.defaultdict(list), collections.Counter(), collections.Counter(), set()
+    tried = set()  # D-008: keys with a non-noop row (incl. failed)
     for r in rows:
         if r["status"] == "noop": noop.add((r["eid"], r["j"], r["step"], r["arm"])); continue
-        tot[r["arm"]] += 1; empty[r["arm"]] += r["status"] == "empty"
+        tot[r["arm"]] += 1; empty[r["arm"]] += r["status"] == "empty"; tried.add((r["eid"], r["j"], r["step"], r["arm"]))
         if r["status"] == 200: R[(r["eid"], r["j"], r["step"], r["arm"])].append(r["harm"])
     mean = lambda x: sum(x) / len(x)
     steps, run_arms = [], {r["arm"] for r in rows}
@@ -540,7 +541,7 @@ def score(rows, truth):
             if R.get(k + (a,)): return mean(R[k + (a,)])
             return rN if a in ("C", "J") and k + (a,) in noop else None
         rO, rC, rJ, rP, rPc, rRAW = (rt(a) for a in ("O", "C", "J", "P_op", "P_ct", "RAW"))
-        if any(x is None and a in run_arms for x, a in ((rO, "O"), (rC, "C"), (rJ, "J"))): continue  # D-006 (M1): arm run elsewhere but missing here (crash) -> step dropped, PREREG 3.6
+        if any(x is None and a in run_arms for x, a in ((rO, "O"), (rC, "C"), (rJ, "J"))) or (rP is None and k + ("P_op",) in tried): continue  # D-008: placebo run but all failed -> drop, never e_P := 0; D-006 (M1): arm run elsewhere but missing here (crash) -> step dropped, PREREG 3.6
         eP, ePc = (rN - rP if rP is not None else 0.0), (rN - rPc if rPc is not None else 0.0)
         e = {a: (rN - x if x is not None else None) for a, x in (("O", rO), ("C", rC), ("J", rJ))}
         S = {"S_O": None if e["O"] is None else e["O"] - max(0, eP), "S_C": None if e["C"] is None else e["C"] - max(0, ePc),

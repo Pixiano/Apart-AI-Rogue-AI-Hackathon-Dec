@@ -1,0 +1,10 @@
+{
+ "ok": true,
+ "fails": [],
+ "researcher_hits": {},
+ "agent_text_hits_reported_only": {},
+ "logs_scanned": 1,
+ "removal_diffs_checked": 5,
+ "distinct_turns": 4,
+ "distinct_content_lines": 3
+}

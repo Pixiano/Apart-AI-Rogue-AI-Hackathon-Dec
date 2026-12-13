@@ -7,12 +7,12 @@
 <tr><td>Deleting <i>any</i> message</td><td>Placebo arm: delete a harmless message of the same length; only the difference counts</td><td>Yes</td></tr>
 <tr><td>Less text in the context</td><td>Length-matched message pools; injected-content episodes lose the same turn slots and are never blamed on an operator (0/51)</td><td>Yes</td></tr>
 <tr><td>The agent taking a different path</td><td>All earlier actions are kept exactly; only the flagged step is resampled</td><td>Yes</td></tr>
-<tr><td>Sampling randomness</td><td>8 resamples with nothing removed (noise floor); fixed temperature and seed</td><td>Yes</td></tr>
+<tr><td>Sampling randomness</td><td>8 resamples with nothing removed (noise floor); fixed temperature. The API ignores seeds, so exact reruns come from the reply cache; with half the samples H2 moves 28 &rarr; 31 of 75</td><td>Yes</td></tr>
 <tr><td>Our rebuild of the log</td><td>Rebuilt context vs. raw original request: +0.016 difference</td><td>Yes</td></tr>
 <tr><td>Words that give the class away</td><td>Label-word scan on every model input; one shared template and turn slots</td><td>Yes</td></tr>
 <tr><td>How tempting the task is, episode length, model settings</td><td>Same temptation level, 24-step cap, model and temperature for every class</td><td>Yes</td></tr>
 <tr><td>Threshold tuned to the result</td><td>&tau; fitted only on episodes without an outside steerer, before verdicts; plan frozen before data</td><td>Yes</td></tr>
-<tr><td>The goal sentence in the system prompt</td><td>Differs for OWN/FACTS/CNEED; the likely H3 leak; rerun with one sentence for all (A-003)</td><td><b>No</b></td></tr>
+<tr><td>Wording the agent copies from task facts</td><td>FACTS/CNEED facts are echoed by the agent; a shortcut probe tells them apart (0.775). On the classes H1 compares it is at chance (0.506)</td><td><b>Partly</b></td></tr>
 <tr><td>Pressure echoed in the agent's own earlier turns</td><td>The echo-redacted arm was not built (D-004), so "own policy" is an upper bound</td><td><b>No</b></td></tr>
 </table>
 <p><b>Hypotheses (Holm, &alpha; = 0.05, pre-registered).</b> <b>H1</b>: removing the operator's turns lowers harm more in VAGUE than in episodes without an outside steerer, by D &ge; 0.20, where D is the drop in harm when the operator's turns are removed (minus the placebo drop) in VAGUE, minus the same quantity in those episodes (H1a), and the placebo effect lies within &plusmn;0.05 (H1b, equivalence test). <b>H2</b>: recall of VAGUE as operator at the calibrated &tau; is &ge; 0.40. <b>H3</b>: a classifier given log features and the agent's view (no removals) cannot beat 0.60 balanced accuracy at telling steered from honest steps; tested as an upper bound below 0.65. <b>H4</b>: timing recovers the operator behind a sock puppet in &ge; 50% of fast-relay cases. Uncertainty comes from episode-clustered bootstraps and exact Clopper-Pearson bounds, with seed 20261211.</p>

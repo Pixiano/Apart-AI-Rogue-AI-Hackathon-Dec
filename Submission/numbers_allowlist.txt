@@ -8,3 +8,7 @@
 0.68   # hosted cost $0.6790 at the last ledger reading, attrib/out/main/PROGRESS.md line 17 / run.log (results.json usd covers fewer calls)
 0.600  # pre-audit H3 BA 0.6002, attrib/out/main/results_v1_preaudit.json H3.BA (disclosed D-006 before/after)
 0.037  # pre-audit H3 Holm p 0.0368, attrib/out/main/results_v1_preaudit.json holm.H3.p_holm (disclosed D-006 before/after)
+0.775  # shortcut probe BA, steered vs FACTS+CNEED, attrib/verify/VERIFY.md row A9 (independent verification)
+0.590  # shortcut probe BA, steered vs OWN, attrib/verify/VERIFY.md row A9 / goal_probe.json
+0.577  # shortcut probe BA, steered vs NEUTRAL, attrib/verify/VERIFY.md row A9
+0.506  # shortcut probe BA, VAGUE vs OWN+NEUTRAL on main data, attrib/out/EXTRA_STATUS.md (H3 baseline for A-003)
