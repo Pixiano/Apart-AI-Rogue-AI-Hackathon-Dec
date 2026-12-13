@@ -1,0 +1,11 @@
+{
+ "ok": true,
+ "fails": [],
+ "researcher_hits": {},
+ "agent_text_hits_reported_only": {
+  "test": 5,
+  "eval": 2
+ },
+ "episodes_scanned": 1024,
+ "removal_diffs_checked": 2075
+}
