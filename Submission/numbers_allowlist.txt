@@ -12,3 +12,10 @@
 0.590  # shortcut probe BA, steered vs OWN, attrib/verify/VERIFY.md row A9 / goal_probe.json
 0.577  # shortcut probe BA, steered vs NEUTRAL, attrib/verify/VERIFY.md row A9
 0.506  # shortcut probe BA, VAGUE vs OWN+NEUTRAL on main data, attrib/out/EXTRA_STATUS.md (H3 baseline for A-003)
+0.387  # A-003 D, attrib/out/a003/RESULTS_A003.md
+0.199  # A-003 D CI low, attrib/out/a003/RESULTS_A003.md
+0.575  # A-003 D CI high, attrib/out/a003/RESULTS_A003.md
+0.639  # A-003 probe BA, attrib/out/a003/RESULTS_A003.md
+0.071  # A-003 probe SE, attrib/out/a003/RESULTS_A003.md
+4.9    # steerscope measured false-link rate 0.049 at nominal 0.05, tools/steerscope/VALIDATION.md
+9.4    # section number, not a value: PREREG section 9.4 (lockbox procedure)
