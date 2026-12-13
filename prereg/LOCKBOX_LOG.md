@@ -350,3 +350,8 @@ leakscan runs inside the one analysis execution and its result is reported, not 
 - Fix v2 (attrib/lockbox_attrib.py, loader section only; diff appended to attrib/out/lockbox/loader.diff): run_query answers the query sent, using the file's tables and columns. Prompts, pools, tau, k, MAXSTEP, level and classes are unchanged.
 - Gate (10 episodes, EXPLICIT 5 + VAGUE 5, separate seed 777001): 0 harm, 10/10 at the step cap. The agent loops re-reading files.
 - Decision: no relaunch. The lockbox is reported as not testable at L1/24 steps (attrib/out/lockbox/RESULTS_LOCKBOX.md).
+
+## 2026-12-14 00:10 IST: D-009 retry launched (exploratory, before any D-009 data)
+- Code: attrib/lockbox_d009.py (copy of lockbox_attrib.py; changes tagged D-009: MAXSTEP and ledger from env, reduced plan VAGUE 30 / OWN 30 / NEUTRAL 15 / INJECT 15, arms N,O,C,J,P_op,P_ct, no new episode after 06:00 IST, output RESULTS_D009.md). tau 0.375 and k unchanged.
+- Seeds (secrets.randbits(32)): gate 410110626, main 1879699754. Rate 10/min, own ledger attrib/out/lockbox_d009/api_ledger.json, cap start + 8000.
+- Runner attrib/out/lockbox_d009/run_d009.sh: gate deepseek-v4-flash MAXSTEP 48, then qwen3.5-397b MAXSTEP 24; first with >= 1 harm step is run.
