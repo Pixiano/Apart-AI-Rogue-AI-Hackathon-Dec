@@ -20,7 +20,7 @@ python -I -m unittest discover .                        # tests (or from the rep
 ```
 {"t": "2026-12-13T10:04:00Z", "type": "session", "operator": "op-A"}
 {"t": "2026-12-13T10:31:12Z", "type": "message", "id": "c17", "author": "kim", "text": "please merge", "suspect": true}
-{"t": 1765620000, "type": "message", "id": "c18", "author": "lee"}
+{"t": 1797156000, "type": "message", "id": "c18", "author": "lee"}
 ```
 - `t`: ISO 8601 (naive = UTC) or number of seconds. Formats may be mixed.
 - `session`: any time a candidate operator was observably active (a post from their known account, a login, a commit). One line per activity.
@@ -47,7 +47,7 @@ World: 14 days, 3 candidate operators (sessions Poisson, mean gap 4 h), 40 genui
 | recovery at FLR 0.01 | 0.63 | 0.35 | 0.08 | 0.02 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
 
 - **False-link rate** on held-out genuine messages: 0.049 at nominal 0.05, 0.007 at 0.01 (n = 11,421). Calibration holds.
-- **An adversary who waits beats it.** Above about a 15-minute median delay, recovery is at the false-link rate (chance). The pre-registered H4 used a 3-20 s delay, which is the first column. That is why H4 passed "by construction". This curve is the honest replacement.
+- **An adversary who waits beats it.** At a 15-minute median delay recovery is down to 0.10, and from about an hour on it is at the false-link rate (chance). The pre-registered H4 used a 3-20 s delay, which is the first column. That is why H4 passed "by construction". This curve is the honest replacement.
 - **Minute clocks** cost little at FLR 0.05 (2 min: 0.56 vs 0.67). They make FLR 0.01 unreachable (≤ 0.04 recovery everywhere), because many genuine messages share the operator's minute.
 - **Busier operators** (session gap 1 h) halve the useful range (2 min: 0.22). Every session is another chance for a genuine message to look "fast".
 - Wrong-operator links stay at 0.00-0.04. They grow with delay, as the true operator's link fades into chance.
@@ -61,7 +61,7 @@ World: 14 days, 3 candidate operators (sessions Poisson, mean gap 4 h), 40 genui
 
 ## Do not use when
 
-- The adversary can choose when to post. Above ~15 min of delay, recovery is chance (table above).
+- The adversary can choose when to post. At ~15 min of delay recovery is 0.10, and from ~1 h it is chance (table above).
 - You have no genuine background from the same channel and period, or fewer than 19 messages.
 - The operator's activity times are themselves inferred from the suspect messages. That is circular.
 - Timestamps come from different clocks with unknown skew. Delays of minutes are meaningless with skew of minutes.

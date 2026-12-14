@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software or data, please cite it as below."
-title: "Who Steered This Action? Counterfactual Replay Attribution for AI Agents (working title)"
+title: "Replaying Without the Operator's Messages Catches a Third of Vague Steering"
 type: software
 authors:
   - family-names: "Kumar"

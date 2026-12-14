@@ -11,7 +11,7 @@ def main(rel=os.path.join(D, "release")):
     truth = [json.loads(l) for l in open(os.path.join(SRC, "truth.jsonl"), encoding="utf-8") if l.strip()]
     raw = set(HANDLES) | {h.split(".")[1] for h in HANDLES} | set(NAMES) | {t["eid"] for t in truth} | {t["tok"] for t in truth}
     rx = re.compile(r"(?<!\w)(" + "|".join(map(re.escape, raw)) + r")(?!\w)", re.I)
-    files = sorted(f for f in os.listdir(rel) if f != "__pycache__")
+    files = sorted(f for f in os.listdir(rel) if f != "__pycache__" and not f.endswith(".svg"))  # reproduce_fig1 output is not part of the release
     assert files, "empty release"
     bad = []
     for f in files:

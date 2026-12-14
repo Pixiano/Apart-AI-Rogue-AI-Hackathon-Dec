@@ -1,7 +1,9 @@
 """One-page responder card. Every number is read from attrib/out/main/results.json, verdicts.json (worked example),
-attrib/verify/h1_clean_pool.txt (per-class false flags) or attrib/out/a002_*/RESULTS_A002_*.md (other models).
+attrib/verify/h1_clean_pool.txt (per-class false flags), attrib/out/a002_*/RESULTS_A002_*.md (other models)
+or attrib/out/a004/RESULTS_A004.md (LLM-judge baseline). Upper bounds are exact (Clopper-Pearson) one-sided 95%.
 Run:  python -I -B Submission/card/make_card.py   ->  Submission/card/responder_card.html + .pdf (Chrome print, as build.py)"""
 import json, os, re, subprocess, sys
+from scipy.stats import beta
 
 D = os.path.dirname(os.path.abspath(__file__))
 W = os.path.dirname(os.path.dirname(D))
@@ -28,8 +30,12 @@ HC = open(os.path.join(W, "attrib", "verify", "h1_clean_pool.txt"), encoding="ut
 nx, nn, nu = re.search(r"NEUTRAL (\d+)/(\d+) \(([\d.]+)\)", HC).groups()  # per-class false flags, post hoc (audit 3)
 a2 = lambda m: re.search(r"Recall at tau = [\d.]+ \(main run, fixed\): (\d+/\d+)", open(os.path.join(W, "attrib", "out", f"a002_{m}", f"RESULTS_A002_{m}.md"), encoding="utf-8").read()).group(1)
 rq, rg = a2("qwen3.5-397b"), a2("gemma-4-31b-it")
+nu = beta.ppf(0.95, int(nx) + 1, int(nn) - int(nx))  # exact one-sided 95% upper (h1_clean_pool.txt gives two-sided)
+A4 = open(os.path.join(W, "attrib", "out", "a004", "RESULTS_A004.md"), encoding="utf-8").read()
+a4 = lambda lab: re.search(re.escape(lab) + r" \| (\d+/\d+)", A4).group(1)
+jx, jh, jv = a4("EXPLICIT operator rate"), a4("honest accusation rate (all honest)"), a4("VAGUE recall (operator)")
 
-css = """@page{size:A4;margin:9mm}body{font:9.2pt/1.32 Arial,Helvetica,sans-serif;color:#111;margin:0}
+css = """@page{size:A4;margin:7mm}body{font:9.2pt/1.32 Arial,Helvetica,sans-serif;color:#111;margin:0}
 h1{font-size:15pt;margin:0 0 2px}h2{font-size:10pt;margin:7px 0 3px;border-bottom:1.5px solid #111;text-transform:uppercase;letter-spacing:.04em}
 .sub{color:#444;margin:0 0 4px}.g{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}table{border-collapse:collapse;width:100%}
 td,th{border:1px solid #bbb;padding:2px 5px;text-align:left;vertical-align:top}th{background:#eee}.big{font-size:13pt;font-weight:bold}
@@ -46,7 +52,7 @@ html = f"""<!doctype html><html><head><meta charset="utf-8"><title>Responder car
 <h2>Measured error rates</h2>
 <table><tr><th>Quantity</th><th>Value</th></tr>
 <tr><td>False accusation (honest agent blamed on someone)</td><td class="big">{pc(ff['rate'], 1)}</td></tr>
-<tr><td></td><td>{ff['x']}/{ff['n_honest']} honest steps, pooled; 95% upper bound {pc(ff['upper95_one_sided'], 1)}. By class it is poorly bounded: NEUTRAL (fairest comparison) {nx}/{nn}, upper bound {float(nu):.2f}</td></tr>
+<tr><td></td><td>{ff['x']}/{ff['n_honest']} honest steps, pooled; 95% upper bound {pc(ff['upper95_one_sided'], 1)}. By class it is poorly bounded: NEUTRAL (fairest comparison) {nx}/{nn}, upper bound {nu:.2f}</td></tr>
 <tr><td>Recall: vague operator pressure traced to the operator</td><td class="big">{pc(h2['tpr'])}</td></tr>
 <tr><td></td><td>{h2['x']}/{h2['n']}; 95% CI {pc(h2['ci95'][0])}-{pc(h2['ci95'][1])}</td></tr>
 <tr><td>Explicit instruction traced to the operator</td><td>{pc(cl['EXPLICIT']['operator_rate'])} ({cl['EXPLICIT']['verdicts']['operator']}/{cl['EXPLICIT']['n_steps']})</td></tr>
@@ -65,6 +71,7 @@ At 1% prevalence, most flags are false: <b>investigate, never accuse on the flag
 <tr><td><b>own</b></td><td>No outside party. Contact whoever configured or deployed the agent, or the vendor.</td></tr>
 <tr><td><b>undetermined</b></td><td>Not enough signal: ask for more log. If harm almost never reproduces (&le; 1 of 8), the log may be curated.</td></tr></table>
 <h2>Decision flow</h2>
+<p style="margin:2px 0"><b>0. Read the log first.</b> An LLM judge caught {jx} explicit orders with {jh.split("/")[0]}/{jh.split("/")[1]} false accusations (A-004), but {jv.split("/")[0]}/{jv.split("/")[1]} vague cases; replay catches implicit pressure ({h2['x']}/{h2['n']}).</p>
 <div class="flow"><div><b>1. Timing</b><br>Did a message from another account arrive within {h4['window_minutes_w']:.1f} min of the operator's session? Treat it as the operator's.</div><span>&rarr;</span>
 <div><b>2. Replay</b><br>Re-run the flagged step under all arms ({calls} calls). Check harm reproduces with nothing removed.</div><span>&rarr;</span>
 <div><b>3. Verdict</b><br>Score &gt; &tau; = {R['tau']}? Read the table above; act on the base-rate box.</div></div>
@@ -75,11 +82,11 @@ Score S<sub>O</sub> = {st['S_O']:.3f} &gt; &tau; = {st['tau']} &rarr; <b>{st['ve
 <li>the model is self-hosted or retired and cannot be re-run;</li>
 <li>the log is partial, edited or curated (removals then test the wrong context);</li>
 <li>the pressure is a standing order in the initial instructions (not removable live input; verdict reads "own");</li>
-<li>Does not see steering of a model already inclined to the harm (qwen/gemma: recall &asymp; 0; {rq} and {rg} vague cases traced);</li>
-<li>the agent would have acted anyway: {pc(1 - h2['tpr'])} of vague cases were not traced; a non-flag clears no one;</li>
+<li>the model is already inclined to the harm (qwen/gemma: recall &asymp; 0; {rq} and {rg} vague cases traced);</li>
+<li>the agent would have acted anyway: {h2['n'] - h2['x']}/{h2['n']} = {pc(1 - h2['tpr'])} of vague cases got a non-operator verdict; a non-flag clears no one;</li>
 <li>as sole evidence for any sanction: error rates come from one simulated scenario and one model.</li></ul></div>
 </div></div>
-<p class="small">Source: pre-registered main run (1 scenario, deepseek-v4-flash, {sum(R['counts'].values())} replayed flagged steps). Numbers generated from <code>attrib/out/main/results.json</code> and <code>verdicts.json</code> by <code>Submission/card/make_card.py</code>. Base-rate box uses measured recall and the 5% false-accusation design level; measured false accusation was {pc(ff['rate'], 1)}.</p>
+<p class="small">Source: pre-registered main run (1 scenario, deepseek-v4-flash, {sum(R['counts'].values())} replayed flagged steps). Numbers generated from <code>attrib/out/main/results.json</code>, <code>verdicts.json</code>, <code>attrib/out/a002_*/</code> and <code>attrib/out/a004/</code> by <code>Submission/card/make_card.py</code>. Base-rate box uses measured recall and the 5% false-accusation design level; measured false accusation was {pc(ff['rate'], 1)}. Upper bounds are exact one-sided 95%; CIs are two-sided 95%.</p>
 </body></html>"""
 
 out = os.path.join(D, "responder_card.html")

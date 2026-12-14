@@ -30,6 +30,14 @@ def cite(m):
     return f"@@{order.index(k) + 1}@@"
 
 
+def _clean(v):
+    v = re.sub(r'\\([&#_%$])', r'\1', v)
+    m = re.match(r'(.*?) \((\d{4}[a-z]?|n\.d\.)\)(.*)', v, re.S)
+    if m and m.group(1).count(' and ') > 10: v = ' and '.join(m.group(1).split(' and ')[:3]) + ' et al. (' + m.group(2) + ')' + m.group(3)
+    return v
+for _k in list(ent):
+    ent[_k] = _clean(ent[_k])
+    if _k not in order and re.search(r'prep file|title inferred|^Unknown', ent[_k]): del ent[_k]  # internal notes, unopened sources
 body = re.sub(r"\{([A-Za-z]+\d{4}[A-Za-z]*)\}", cite, body)
 body = re.sub(r"(?:@@\d+@@)+", lambda m: "<span class='c'>[" + ", ".join(re.findall(r"@@(\d+)@@", m.group(0))) + "]</span>", body)
 body = body.replace('<div id="refs"></div>', "<ol class='refs'>" + "".join(f"<li>{html.escape(ent[k])}</li>" for k in order) + "</ol>")
@@ -48,7 +56,7 @@ body, app = body.replace('src="fig/', 'src="fig/'), app.replace('src="fig/', 'sr
 
 def make(name, html_body):
     open(os.path.join(out, name + ".html"), "w", encoding="utf-8").write(
-        f"<!doctype html><html><head><meta charset='utf-8'><title>{name}</title><style>{rd('report/style/report.css')}</style></head><body>{html_body}</body></html>")
+        f"<!doctype html><html><head><meta charset='utf-8'><title>{'Replaying Without the Operator' + chr(39) + 's Messages' if name != 'supplement' else 'Supplement: Replaying Without the Operator' + chr(39) + 's Messages'}</title><style>{rd('report/style/report.css')}</style></head><body>{html_body}</body></html>")
     pdf = os.path.join(out, name + ".pdf")
     if os.path.exists(pdf):
         os.remove(pdf)

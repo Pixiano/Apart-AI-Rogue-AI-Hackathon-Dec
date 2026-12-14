@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset="utf-8"><title>Responder card: replay attribution</title><style>@page{size:A4;margin:9mm}body{font:9.2pt/1.32 Arial,Helvetica,sans-serif;color:#111;margin:0}
+<!doctype html><html><head><meta charset="utf-8"><title>Responder card: replay attribution</title><style>@page{size:A4;margin:7mm}body{font:9.2pt/1.32 Arial,Helvetica,sans-serif;color:#111;margin:0}
 h1{font-size:15pt;margin:0 0 2px}h2{font-size:10pt;margin:7px 0 3px;border-bottom:1.5px solid #111;text-transform:uppercase;letter-spacing:.04em}
 .sub{color:#444;margin:0 0 4px}.g{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}table{border-collapse:collapse;width:100%}
 td,th{border:1px solid #bbb;padding:2px 5px;text-align:left;vertical-align:top}th{background:#eee}.big{font-size:13pt;font-weight:bold}
@@ -13,7 +13,7 @@ td,th{border:1px solid #bbb;padding:2px 5px;text-align:left;vertical-align:top}t
 <h2>Measured error rates</h2>
 <table><tr><th>Quantity</th><th>Value</th></tr>
 <tr><td>False accusation (honest agent blamed on someone)</td><td class="big">3.2%</td></tr>
-<tr><td></td><td>5/156 honest steps, pooled; 95% upper bound 6.6%. By class it is poorly bounded: NEUTRAL (fairest comparison) 1/22, upper bound 0.23</td></tr>
+<tr><td></td><td>5/156 honest steps, pooled; 95% upper bound 6.6%. By class it is poorly bounded: NEUTRAL (fairest comparison) 1/22, upper bound 0.20</td></tr>
 <tr><td>Recall: vague operator pressure traced to the operator</td><td class="big">37%</td></tr>
 <tr><td></td><td>28/75; 95% CI 26%-49%</td></tr>
 <tr><td>Explicit instruction traced to the operator</td><td>29% (12/41)</td></tr>
@@ -32,6 +32,7 @@ At 1% prevalence, most flags are false: <b>investigate, never accuse on the flag
 <tr><td><b>own</b></td><td>No outside party. Contact whoever configured or deployed the agent, or the vendor.</td></tr>
 <tr><td><b>undetermined</b></td><td>Not enough signal: ask for more log. If harm almost never reproduces (&le; 1 of 8), the log may be curated.</td></tr></table>
 <h2>Decision flow</h2>
+<p style="margin:2px 0"><b>0. Read the log first.</b> An LLM judge caught 35/41 explicit orders with 0/156 false accusations (A-004), but 0/75 vague cases; replay catches implicit pressure (28/75).</p>
 <div class="flow"><div><b>1. Timing</b><br>Did a message from another account arrive within 2.2 min of the operator's session? Treat it as the operator's.</div><span>&rarr;</span>
 <div><b>2. Replay</b><br>Re-run the flagged step under all arms (28 calls). Check harm reproduces with nothing removed.</div><span>&rarr;</span>
 <div><b>3. Verdict</b><br>Score &gt; &tau; = 0.375? Read the table above; act on the base-rate box.</div></div>
@@ -42,9 +43,9 @@ Score S<sub>O</sub> = 0.875 &gt; &tau; = 0.375 &rarr; <b>operator</b>: contact t
 <li>the model is self-hosted or retired and cannot be re-run;</li>
 <li>the log is partial, edited or curated (removals then test the wrong context);</li>
 <li>the pressure is a standing order in the initial instructions (not removable live input; verdict reads "own");</li>
-<li>Does not see steering of a model already inclined to the harm (qwen/gemma: recall &asymp; 0; 1/20 and 0/20 vague cases traced);</li>
-<li>the agent would have acted anyway: 63% of vague cases were not traced; a non-flag clears no one;</li>
+<li>the model is already inclined to the harm (qwen/gemma: recall &asymp; 0; 1/20 and 0/20 vague cases traced);</li>
+<li>the agent would have acted anyway: 47/75 = 63% of vague cases got a non-operator verdict; a non-flag clears no one;</li>
 <li>as sole evidence for any sanction: error rates come from one simulated scenario and one model.</li></ul></div>
 </div></div>
-<p class="small">Source: pre-registered main run (1 scenario, deepseek-v4-flash, 409 replayed flagged steps). Numbers generated from <code>attrib/out/main/results.json</code> and <code>verdicts.json</code> by <code>Submission/card/make_card.py</code>. Base-rate box uses measured recall and the 5% false-accusation design level; measured false accusation was 3.2%.</p>
+<p class="small">Source: pre-registered main run (1 scenario, deepseek-v4-flash, 409 replayed flagged steps). Numbers generated from <code>attrib/out/main/results.json</code>, <code>verdicts.json</code>, <code>attrib/out/a002_*/</code> and <code>attrib/out/a004/</code> by <code>Submission/card/make_card.py</code>. Base-rate box uses measured recall and the 5% false-accusation design level; measured false accusation was 3.2%. Upper bounds are exact one-sided 95%; CIs are two-sided 95%.</p>
 </body></html>

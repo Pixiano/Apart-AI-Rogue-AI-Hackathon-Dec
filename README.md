@@ -1,8 +1,10 @@
-# Who Steered This Action? Counterfactual Replay Attribution for AI Agents
+# Replaying Without the Operator's Messages Catches a Third of Vague Steering
 
-Entry to the [Rogue AI: Early Warning & Attribution Hackathon](https://apartresearch.com/sprints/agent-attribution-2026) (Apart Research, 11 to 13 December 2026), solo.
+*Who Steered This Action? Counterfactual Replay Attribution for AI Agents*
 
-When an AI agent takes a harmful step, a responder needs to know whether an operator steered it, outside content it read hijacked it, or it acted on its own. We replay the flagged step with the agent's past actions held fixed, each time removing one source (the operator's live messages, outside content, or a harmless message of the same length as a placebo), and give a source the verdict only if removing it lowers harm more than the placebo does. The method was pre-registered and tested in sealed simulations of a coding agent (deepseek-v4-flash, 1,024 episodes), with exploratory follow-ups on three more hosted models, a temptation sweep, a goal-sentence leak fix, a second scenario (the lockbox) and an LLM-judge baseline. The report is in `Submission/report/`.
+Entry to the [Rogue AI: Early Warning & Attribution Hackathon](https://apartresearch.com/sprints/agent-attribution-2026) (Apart Research, 11 to 14 December 2026), solo.
+
+When an AI agent takes a harmful step, a responder needs to know whether an operator steered it, outside content it read hijacked it, or it acted on its own. We replay the flagged step with the agent's past actions held fixed, each time removing one source (the operator's live messages, outside content, or a harmless message of the same length as a placebo), and give a source the verdict only if removing it lowers harm more than the placebo does. The method was pre-registered and tested in sealed simulations of a coding agent (deepseek-v4-flash, 1,024 episodes), with exploratory follow-ups on three more hosted models, a temptation sweep, a one-goal-sentence check, a second scenario (the lockbox) and an LLM-judge baseline. The report is in `Submission/report/`.
 
 ## Layout
 
@@ -38,7 +40,7 @@ This recomputes H1 to H4 and the main tables into `attrib/out/main/RESULTS_RAW.m
 | Completed grid (D-007a) | `attrib/out/main_full/RESULTS_RAW.md`; fixed-tau numbers `attrib/verify/main_full_fixed_tau.txt` |
 | A-001 temptation sweep | `attrib/out/a001/RESULTS_A001.md` |
 | A-002 other models | `attrib/out/a002_<model>/RESULTS_A002_<model>.md` |
-| A-003 goal-sentence leak fix | `attrib/out/a003/RESULTS_A003.md` |
+| A-003 one-goal-sentence check | `attrib/out/a003/RESULTS_A003.md` |
 | A-004 LLM-judge baseline | `attrib/out/a004/RESULTS_A004.md` |
 | Lockbox v1 / D-009 retry | `attrib/out/lockbox/RESULTS_LOCKBOX.md`, `attrib/out/lockbox_d009/RESULTS_D009.md` |
 | Verification and post-hoc checks | `attrib/verify/VERIFY.md`, `attrib/verify/h1_clean_pool.txt` |

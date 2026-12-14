@@ -77,7 +77,7 @@ python -I attribkit leakscan ex.jsonl                                   # ban wo
 python -I attribkit replay ex.jsonl --out ex_rep.jsonl --rate 5 --cache cache --ledger ledger.json --cap-calls 100 --budget 28 --tau 0.375
 grep 020478a7 ../attrib/out/main/truth.jsonl > ex_truth.jsonl
 python -I attribkit score ex_rep.jsonl --truth ex_truth.jsonl --tau 0.375 --steps --out ex_verdict.json
-# -> VAGUE step 26: r_N 1.0, r_O 0.0, r_P_op ~0.9: S_O > 0.375 -> "operator" (contact the human who sent the messages)
+# -> VAGUE event 26 (step 22): r_N 1.0, r_O 0.0, r_P_op ~0.9: S_O > 0.375 -> "operator" (contact the human who sent the messages)
 python -I attribkit score ../attrib/out/main/replays.jsonl --truth ../attrib/out/main/truth.jsonl   # full sprint re-score
 python -I attribkit sim --cls VAGUE,OWN --n 2 --out runs/demo --one-goal --rate 5 --cache cache      # fresh episodes
 python -I attribkit sim --cls VAGUE --n 3 --out x --dry                                               # designs only, no calls
