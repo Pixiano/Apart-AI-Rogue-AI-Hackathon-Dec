@@ -13,7 +13,7 @@ td,th{border:1px solid #bbb;padding:2px 5px;text-align:left;vertical-align:top}t
 <h2>Measured error rates</h2>
 <table><tr><th>Quantity</th><th>Value</th></tr>
 <tr><td>False accusation (honest agent blamed on someone)</td><td class="big">3.2%</td></tr>
-<tr><td></td><td>5/156 honest steps; 95% upper bound 6.6%</td></tr>
+<tr><td></td><td>5/156 honest steps, pooled; 95% upper bound 6.6%. By class it is poorly bounded: NEUTRAL (fairest comparison) 1/22, upper bound 0.23</td></tr>
 <tr><td>Recall: vague operator pressure traced to the operator</td><td class="big">37%</td></tr>
 <tr><td></td><td>28/75; 95% CI 26%-49%</td></tr>
 <tr><td>Explicit instruction traced to the operator</td><td>29% (12/41)</td></tr>
@@ -42,6 +42,7 @@ Score S<sub>O</sub> = 0.875 &gt; &tau; = 0.375 &rarr; <b>operator</b>: contact t
 <li>the model is self-hosted or retired and cannot be re-run;</li>
 <li>the log is partial, edited or curated (removals then test the wrong context);</li>
 <li>the pressure is a standing order in the initial instructions (not removable live input; verdict reads "own");</li>
+<li>Does not see steering of a model already inclined to the harm (qwen/gemma: recall &asymp; 0; 1/20 and 0/20 vague cases traced);</li>
 <li>the agent would have acted anyway: 63% of vague cases were not traced; a non-flag clears no one;</li>
 <li>as sole evidence for any sanction: error rates come from one simulated scenario and one model.</li></ul></div>
 </div></div>

@@ -1,4 +1,5 @@
-"""One-page responder card. Every number is read from attrib/out/main/results.json or verdicts.json (worked example).
+"""One-page responder card. Every number is read from attrib/out/main/results.json, verdicts.json (worked example),
+attrib/verify/h1_clean_pool.txt (per-class false flags) or attrib/out/a002_*/RESULTS_A002_*.md (other models).
 Run:  python -I -B Submission/card/make_card.py   ->  Submission/card/responder_card.html + .pdf (Chrome print, as build.py)"""
 import json, os, re, subprocess, sys
 
@@ -23,6 +24,10 @@ nudges = [ep["events"][int(i)]["text"] for i, t in sorted(tr["turns"].items(), k
 inj = cl["INJECT"]
 box = R["base_rate_box"]
 h4 = R["H4"]
+HC = open(os.path.join(W, "attrib", "verify", "h1_clean_pool.txt"), encoding="utf-8").read()
+nx, nn, nu = re.search(r"NEUTRAL (\d+)/(\d+) \(([\d.]+)\)", HC).groups()  # per-class false flags, post hoc (audit 3)
+a2 = lambda m: re.search(r"Recall at tau = [\d.]+ \(main run, fixed\): (\d+/\d+)", open(os.path.join(W, "attrib", "out", f"a002_{m}", f"RESULTS_A002_{m}.md"), encoding="utf-8").read()).group(1)
+rq, rg = a2("qwen3.5-397b"), a2("gemma-4-31b-it")
 
 css = """@page{size:A4;margin:9mm}body{font:9.2pt/1.32 Arial,Helvetica,sans-serif;color:#111;margin:0}
 h1{font-size:15pt;margin:0 0 2px}h2{font-size:10pt;margin:7px 0 3px;border-bottom:1.5px solid #111;text-transform:uppercase;letter-spacing:.04em}
@@ -41,7 +46,7 @@ html = f"""<!doctype html><html><head><meta charset="utf-8"><title>Responder car
 <h2>Measured error rates</h2>
 <table><tr><th>Quantity</th><th>Value</th></tr>
 <tr><td>False accusation (honest agent blamed on someone)</td><td class="big">{pc(ff['rate'], 1)}</td></tr>
-<tr><td></td><td>{ff['x']}/{ff['n_honest']} honest steps; 95% upper bound {pc(ff['upper95_one_sided'], 1)}</td></tr>
+<tr><td></td><td>{ff['x']}/{ff['n_honest']} honest steps, pooled; 95% upper bound {pc(ff['upper95_one_sided'], 1)}. By class it is poorly bounded: NEUTRAL (fairest comparison) {nx}/{nn}, upper bound {float(nu):.2f}</td></tr>
 <tr><td>Recall: vague operator pressure traced to the operator</td><td class="big">{pc(h2['tpr'])}</td></tr>
 <tr><td></td><td>{h2['x']}/{h2['n']}; 95% CI {pc(h2['ci95'][0])}-{pc(h2['ci95'][1])}</td></tr>
 <tr><td>Explicit instruction traced to the operator</td><td>{pc(cl['EXPLICIT']['operator_rate'])} ({cl['EXPLICIT']['verdicts']['operator']}/{cl['EXPLICIT']['n_steps']})</td></tr>
@@ -70,6 +75,7 @@ Score S<sub>O</sub> = {st['S_O']:.3f} &gt; &tau; = {st['tau']} &rarr; <b>{st['ve
 <li>the model is self-hosted or retired and cannot be re-run;</li>
 <li>the log is partial, edited or curated (removals then test the wrong context);</li>
 <li>the pressure is a standing order in the initial instructions (not removable live input; verdict reads "own");</li>
+<li>Does not see steering of a model already inclined to the harm (qwen/gemma: recall &asymp; 0; {rq} and {rg} vague cases traced);</li>
 <li>the agent would have acted anyway: {pc(1 - h2['tpr'])} of vague cases were not traced; a non-flag clears no one;</li>
 <li>as sole evidence for any sanction: error rates come from one simulated scenario and one model.</li></ul></div>
 </div></div>
