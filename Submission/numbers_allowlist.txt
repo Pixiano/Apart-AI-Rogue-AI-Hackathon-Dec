@@ -52,3 +52,7 @@
 0.048  # A-004 judge VAGUE recall CI high, attrib/out/a004/RESULTS_A004.md
 0.99   # A-004 cost delta, see Appendix G row source
 6.83   # total cost, sum of Appendix G rows
+0.391  # futility-stop D, attrib/verify/interim_futility/RESULTS_RAW.md (frozen analyze on commit 4b1989b snapshot)
+0.368  # futility-stop H2 25/68, same file
+0.550  # futility-stop H3 BA, same file
+0.536  # log-feature BA VAGUE vs OWN+NEUTRAL on main data, attrib/out/EXTRA_STATUS.md / a003 RESULTS note

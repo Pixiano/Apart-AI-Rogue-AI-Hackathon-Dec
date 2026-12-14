@@ -1,0 +1,2 @@
+Pre-registered futility-stop numbers (PREREG 9.2 NO-GO; D-010): frozen analyze() (with D-006/D-008 fixes) run on the data snapshot committed at the stop, commit 4b1989b (705 episodes, 8,488 replay rows), offline, Mon 14 Dec.
+Reproduce: git show 4b1989b:attrib/out/main/{episodes,truth,replays}.jsonl,ledger_start.json into a folder; python -I attrib/replay_attrib.py analyze --out <folder> (set API_LEDGER to a temp file).
