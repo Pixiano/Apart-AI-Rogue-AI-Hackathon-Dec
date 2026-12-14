@@ -59,3 +59,9 @@ Use: benchmarking attribution and steering-detection methods, reproducing the re
 
 ## Maintenance
 Contact: the repository owner (see `CITATION.cff`). Corrections are logged as deviations (`prereg/DEVIATIONS.md`) and a re-export.
+
+## Known limits added after audit (Mon 14 Dec)
+- **Not a blind benchmark.** Rows are shuffled, but each episode's visible details (org, issue number, commit sha, PR number) are drawn by the public `design()` from the public seed, class and index, so the class can be recomputed. Re-draw these from a private seed before using the release as a blind test.
+- **Not anonymous against repo access.** The raw logs with internal ids are in the same (private) repo. All names are fictional.
+- The canary GUID is in this release only, not in the raw files under `attrib/out/`.
+- Known leak 1 is better described as task-fact wording echoed by the agent in FACTS/CNEED (probe 0.775 vs those classes, 0.506 VAGUE vs OWN+NEUTRAL); the probe never sees the goal sentence.

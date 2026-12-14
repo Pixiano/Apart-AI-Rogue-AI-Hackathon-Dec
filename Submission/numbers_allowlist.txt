@@ -43,3 +43,9 @@
 0.18   # D-009 placebo CI high 0.183, attrib/out/lockbox_d009/RESULTS_D009.md
 0.35   # completed grid recall at frozen tau 42/120, attrib/verify/main_full_fixed_tau.txt
 2.4    # completed grid false flags at frozen tau 6/248, attrib/verify/main_full_fixed_tau.txt
+0.376  # post-hoc D VAGUE vs OWN+NEUTRAL, attrib/verify/h1_clean_pool.txt
+0.265  # its CI low, same file
+0.473  # its CI high (same value as main D CI high), same file
+0.23   # NEUTRAL false-flag 95% upper 0.228, attrib/verify/h1_clean_pool.txt
+0.16   # FACTS false-flag 95% upper 0.162, same file
+0.24   # CNEED false-flag 95% upper 0.235, same file

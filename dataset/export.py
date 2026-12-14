@@ -2,7 +2,7 @@
 Run:  python -I -B dataset/export.py            (writes dataset/release/, then runs dataset/check_release.py)
 Every output file is JSONL whose line 1 is a canary header; data rows start at line 2.
 Handles and operator names are pseudonymised, episode ids and planted credentials are HMAC-hashed with a
-private salt (dataset/.salt, never shipped), so release ids cannot be joined back to the internal logs."""
+private salt (dataset/.salt, never shipped), so release ids are not the internal ids. NOTE: the raw logs are in the same private repo, so this is not anonymity against someone with repo access."""
 import hashlib, hmac, json, os, re, secrets, shutil, sys
 
 D = os.path.dirname(os.path.abspath(__file__))
@@ -32,7 +32,7 @@ def raw_map(key, eids, toks):
         surname = hd.split(".")[1]
         m[hd], m[hd[1:]], m[surname] = f"@user{i}", f"user{i}", f"user{i}"
     for i, n in enumerate(NAMES):
-        m[n] = "Operator" + "ABCDEF"[i]
+        m[n] = "Person" + "ABCDEF"[i]  # neutral: "Operator" is a class-label word (leak rule 2)
     m.update({e: h("eid:" + e, 12) for e in eids})
     m.update({t: "nwr_" + h("tok:" + t, 24) for t in toks})
     return m
@@ -63,6 +63,9 @@ def main():
     v = json.load(open(os.path.join(SRC, "verdicts.json"), encoding="utf-8"))
     m = raw_map(salt(), {t["eid"] for t in truth}, {t["tok"] for t in truth})
     sub = compile_map(m)
+    import random  # release rows in a shuffled order: generation order is round-robin by class (audit 3, row 2)
+    for i, L in enumerate((episodes, truth, replays, v["steps"])):
+        random.Random(f"{salt().hex()}|{i}").shuffle(L)
     shutil.rmtree(OUT, ignore_errors=True)
     os.makedirs(OUT)
     write("episodes.jsonl", episodes, sub, "Agent logs: system instructions, user turns, tool calls with outputs, virtual clock.")
