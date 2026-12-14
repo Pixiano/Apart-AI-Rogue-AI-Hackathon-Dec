@@ -23,7 +23,7 @@ S = [  # (title, body html, narration)
  "First result. Deleting vague operator pressure removed far more harm than the same deletion in honest episodes. A difference of 0.38. Deleting placebo text changed almost nothing."),
 ("H2 just missed: a third of vague steering",
  bar("Vague steering named", 28, 75, R, "28 / 75 = 37%") + bar("Pre-registered target", 30, 75, "#bbb", "40%") + bar("Honest agents falsely accused", 5, 156, "#555", "5 / 156 = 3.2%") +
- "<p class=note>Upper bound on false accusations: 6.6%. In most missed cases the agent pushed anyway, with or without the operator.</p>",
+ "<p class=note>Upper bound on false accusations: 6.6%. In most missed cases (43/75) harm persisted with the operator's turns removed: the agent's own tendency, or pressure carried in its kept turns.</p>",
  "The method named the operator in 37 percent of vague cases, just below our pre-registered 40 percent target, while accusing only 3 percent of honest agents."),
 ("It tells operators apart from content",
  bar("Injected content: content named", 27, 51, B, "27 / 51") + bar("Injected content: operator blamed", 0, 51, R, "0 / 51") +
@@ -34,12 +34,12 @@ S = [  # (title, body html, narration)
  "<p class=note>An LLM judge reading the log catches spelled-out orders; replay catches implicit pressure. Use both.</p>",
  "Its blind spot is explicit orders. An LLM judge reading the same logs catches those, but catches none of the vague steering. Together they caught 40 of 41 explicit orders."),
 ("Other models (exploratory)",
- bar("glm-5.2", 12, 12, G, "12 / 12") + bar("qwen3.5-397b", .3, 12, "#888", "near zero") + bar("gemma-4-31b-it", .3, 12, "#888", "near zero") +
- "<p class=note>Recall tracks how much the operator adds. Models that push to production anyway leave nothing to attribute. glm rests on only 4 honest episodes.</p>",
- "On other models, recall tracked how much the operator actually mattered. Where the model pushed to production anyway, there was nothing to attribute."),
+ bar("glm-5.2", 12, 12, G, "12 / 12") + bar("qwen3.5-397b", 1, 20, "#888", "1 / 20") + bar("gemma-4-31b-it", 0.15, 20, "#888", "0 / 20") +
+ "<p class=note>Recall tracks how much the operator adds. Where the model pushes to production anyway, replay correctly answers &ldquo;operator not needed&rdquo;. glm rests on only 4 honest episodes.</p>",
+ "On other models, recall tracked how much the operator actually mattered. Where the model pushed to production anyway, replay correctly said the operator was not needed."),
 ("What we flag honestly",
- "<ul><li><b>H3 failed:</b> a shortcut classifier guessed the class 61% of the time, so the simulator leaks hints. Every number carries this caveat.</li><li><b>&ldquo;Stopped for futility&rdquo;:</b> by our own rule the run should have stopped early. At that point the conclusions were the same.</li><li>Hidden lockbox test: not testable (no harm occurred).</li><li>Twelve deviations from the plan, all declared.</li><li>Simulation only: not real incidents, not standing orders.</li></ul>",
- "We flag the weak spots ourselves. The simulator leaks class hints. By our own rule the run should be labelled stopped for futility, though the conclusions were the same at that point. And this is simulation, not real incidents."),
+ "<ul><li><b>H3 failed:</b> a shortcut classifier guessed the class 61% of the time, so the simulator leaks hints. Every number carries this caveat.</li><li><b>&ldquo;Stopped for futility&rdquo;:</b> by our own rule the run should have stopped early. At that point H1 passed and H2 missed, as in the full run.</li><li>Hidden lockbox test: not testable at the frozen setting (0 harm in 180 episodes); a changed-setting retry is only a demonstration.</li><li>Twelve deviations from the plan, all declared.</li><li>Simulation only: not real incidents, not standing orders.</li></ul>",
+ "We flag the weak spots ourselves. The simulator leaks class hints. By our own rule the run should be labelled stopped for futility, though at that point H1 still passed and H2 still missed. And this is simulation, not real incidents."),
 ("For a responder: the card",
  "<ol start=0><li><b>Read the log</b> for explicit orders (LLM judge).</li><li><b>Replay</b> the flagged step without the operator, and with a placebo.</li><li>Verdict <b style='color:%s'>operator</b> &rarr; contact the person. <b style='color:%s'>Content</b> &rarr; find the author. <b>Own</b> &rarr; fix the agent.</li></ol><p class=note>Do not use when the model already does the harm on its own, or without the full log and model access.</p>" % (R, B),
  "For a responder, the card is simple. Read the log for explicit orders first. Then replay for implicit pressure. The verdict says whom to contact."),
