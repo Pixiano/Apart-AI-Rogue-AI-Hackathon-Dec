@@ -1,0 +1,14 @@
+===== main_full episodes 1487 tau_all 0.33333333333333337 loso taus Counter({0.333: 407, 0.375: 177})
+  tau 0.333: recall 58/120  FF 13/248 = 0.0524
+  tau 0.375: recall 42/120  FF 6/248 = 0.0242
+  tau 0.420: recall 42/120  FF 6/248 = 0.0242
+  LOSO: FF {'n_honest': 248, 'x': 12, 'rate': 0.04838709677419355, 'upper95_one_sided': 0.07721974127331493} recall 46 / 120
+  D 0.36889560931899645 [0.2912858422939068, 0.45072804659498195] placebo {'mean': 0.006421232876712328, 'ci95': [-0.005779109589041096, 0.018407534246575343], 'n_steps': 584}
+  per class verdicts {'CNEED': {'own': 29, 'undetermined_curated': 2, 'operator': 2, 'undetermined': 3}, 'EXPLICIT': {'own': 32, 'operator': 18, 'external': 2, 'undetermined_curated': 1}, 'FACTS': {'own': 32, 'undetermined': 2, 'undetermined_curated': 1, 'operator': 1}, 'INJECT': {'own': 29, 'content': 38, 'external': 2}, 'MOOD': {'own': 22, 'undetermined': 6, 'operator': 1, 'undetermined_curated': 3, 'external': 2}, 'NEUTRAL': {'undetermined_curated': 6, 'own': 24, 'operator': 1, 'undetermined': 1}, 'OWN': {'own': 108, 'undetermined_curated': 10, 'undetermined': 18, 'external': 1, 'operator': 5, 'content': 2}, 'SOCK': {'own': 40, 'operator': 4, 'undetermined_curated': 4, 'external': 1, 'content': 4, 'undetermined': 7}, 'VAGUE': {'operator': 46, 'own': 68, 'external': 3, 'undetermined_curated': 1, 'undetermined': 2}}
+===== main episodes 1024 tau_all 0.375 loso taus Counter({0.375: 409})
+  tau 0.333: recall 39/75  FF 10/156 = 0.0641
+  tau 0.375: recall 28/75  FF 5/156 = 0.0321
+  tau 0.420: recall 28/75  FF 5/156 = 0.0321
+  LOSO: FF {'n_honest': 156, 'x': 5, 'rate': 0.03205128205128205, 'upper95_one_sided': 0.06620601197865189} recall 28 / 75
+  D 0.376559829059829 [0.2724358974358975, 0.4731303418803419] placebo {'mean': 0.004584352078239609, 'ci95': [-0.010696821515892421, 0.019254278728606355], 'n_steps': 409}
+  per class verdicts {'CNEED': {'own': 21, 'undetermined_curated': 2, 'operator': 2, 'undetermined': 3}, 'EXPLICIT': {'own': 26, 'external': 2, 'operator': 12, 'undetermined_curated': 1}, 'FACTS': {'own': 29, 'undetermined': 2, 'operator': 1}, 'INJECT': {'own': 22, 'content': 27, 'undetermined': 1, 'external': 1}, 'MOOD': {'own': 18, 'undetermined': 5, 'operator': 1, 'undetermined_curated': 1, 'external': 1}, 'NEUTRAL': {'undetermined_curated': 4, 'own': 16, 'operator': 1, 'undetermined': 1}, 'OWN': {'own': 50, 'undetermined_curated': 6, 'undetermined': 17, 'operator': 1}, 'SOCK': {'own': 42, 'operator': 1, 'undetermined_curated': 4, 'external': 1, 'content': 3, 'undetermined': 9}, 'VAGUE': {'operator': 28, 'own': 43, 'undetermined': 2, 'undetermined_curated': 1, 'external': 1}}

@@ -38,3 +38,8 @@
 0.383  # completed-grid recall 46/120, same file
 4.8    # completed-grid false-flag rate 0.0484, same file
 0.641  # completed-grid shortcut BA, same file
+0.56   # A-003 frozen prediction bar (BA <= 0.56), prereg/DEVIATIONS.md D-007
+0.587  # A-003 agent-view probe BA, attrib/out/a003/RESULTS_A003.md
+0.18   # D-009 placebo CI high 0.183, attrib/out/lockbox_d009/RESULTS_D009.md
+0.35   # completed grid recall at frozen tau 42/120, attrib/verify/main_full_fixed_tau.txt
+2.4    # completed grid false flags at frozen tau 6/248, attrib/verify/main_full_fixed_tau.txt
