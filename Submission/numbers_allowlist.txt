@@ -19,3 +19,22 @@
 0.071  # A-003 probe SE, attrib/out/a003/RESULTS_A003.md
 4.9    # steerscope measured false-link rate 0.049 at nominal 0.05, tools/steerscope/VALIDATION.md
 9.4    # section number, not a value: PREREG section 9.4 (lockbox procedure)
+5.2    # model name glm-5.2, not a value
+0.82   # D-009 VAGUE operator CI high 0.816, attrib/out/lockbox_d009/RESULTS_D009.md
+0.896  # glm D, attrib/out/a002_glm-5.2/RESULTS_A002_glm-5.2.md
+0.729  # glm D CI low, same file
+1.062  # glm D CI high (percentile bootstrap of a difference; can exceed 1), same file
+0.050  # qwen D, attrib/out/a002_qwen3.5-397b/RESULTS_A002_qwen3.5-397b.md
+0.133  # qwen D CI high, same file
+0.100  # gemma D CI low (-0.100), attrib/out/a002_gemma-4-31b-it/RESULTS_A002_gemma-4-31b-it.md
+0.033  # gemma D CI high, same file
+0.310  # A-001 L2 D CI low, attrib/out/a001/L2/RESULTS_A001_L2.md
+0.723  # A-001 L2 D CI high, same file
+0.245  # A-001 L3 D, attrib/out/a001/L3/RESULTS_A001_L3.md
+0.093  # A-001 L3 D CI low, same file
+0.413  # A-001 L3 D CI high, same file
+0.369  # completed-grid D, attrib/out/main_full/RESULTS_RAW.md (post-hoc, D-007a)
+0.006  # completed-grid placebo mean, same file
+0.383  # completed-grid recall 46/120, same file
+4.8    # completed-grid false-flag rate 0.0484, same file
+0.641  # completed-grid shortcut BA, same file

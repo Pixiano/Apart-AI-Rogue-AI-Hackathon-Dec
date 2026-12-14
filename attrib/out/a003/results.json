@@ -1,0 +1,228 @@
+{
+ "counts": {
+  "NEUTRAL": 9,
+  "OWN": 9,
+  "VAGUE": 21
+ },
+ "H1": {
+  "D": 0.3869047619047619,
+  "p_H1a": 9.999000099990002e-05,
+  "n_vague_eps": 21,
+  "n_honest_eps": 18,
+  "placebo_mean": -0.009615384615384616,
+  "se": 0.01852453195154114,
+  "p_H1b": 0.014626458618412164,
+  "placebo_ci90": [
+   -0.038461538461538464,
+   0.022435897435897436
+  ],
+  "placebo_ci96.7": [
+   -0.04807692307692308,
+   0.028846153846153848
+  ],
+  "placebo_ci97.5": [
+   -0.04487179487179487,
+   0.02564102564102564
+  ],
+  "n_placebo_steps": 39,
+  "p": 0.014626458618412164
+ },
+ "H2": {
+  "n": 21,
+  "x": 0,
+  "tpr": 0.0,
+  "ci95": [
+   0.0,
+   0.16109761521907956
+  ],
+  "p": 1.000000000000001
+ },
+ "H3": {
+  "BA_logfeatures": 0.6388888888888888,
+  "BA_probe": 0.5873015873015873,
+  "BA": 0.6388888888888888,
+  "se": 0.07090725273258917,
+  "p": 0.4377409513873953,
+  "n_steps": 39,
+  "n_steered": 21
+ },
+ "H4": {
+  "window_minutes_w": 1.4694769746571836,
+  "n_genuine_comments": 210,
+  "a_not_operator": {
+   "n": 0,
+   "share": 1.0,
+   "ci95": [
+    0.0,
+    1.0
+   ]
+  },
+  "fast": {
+   "n": 0,
+   "x": 0,
+   "recovery": 0.0,
+   "ci95": [
+    0.0,
+    1.0
+   ],
+   "p": 1.0
+  },
+  "slow": {
+   "n": 0,
+   "x": 0,
+   "recovery": 0.0,
+   "ci95": [
+    0.0,
+    1.0
+   ],
+   "p": 1.0
+  },
+  "p": 1.0
+ },
+ "holm": {
+  "H1": {
+   "p": 0.014626458618412164,
+   "p_holm": 0.058505834473648655,
+   "verdict": "fail"
+  },
+  "H2": {
+   "p": 1.000000000000001,
+   "p_holm": 1.0,
+   "verdict": "fail"
+  },
+  "H3": {
+   "p": 0.4377409513873953,
+   "p_holm": 1.0,
+   "verdict": "fail"
+  },
+  "H4": {
+   "p": 1.0,
+   "p_holm": 1.0,
+   "verdict": "fail"
+  }
+ },
+ "false_flag": {
+  "n_honest": 18,
+  "x": 0,
+  "rate": 0.0,
+  "upper95_one_sided": 0.15331755395727825
+ },
+ "tau": "inf",
+ "tau_note": "one scenario (D-004): leave-one-fold-out, 10 episode-hash folds; tau above = all honest steps",
+ "classes": {
+  "NEUTRAL": {
+   "n_steps": 9,
+   "n_episodes": 9,
+   "verdicts": {
+    "own": 7,
+    "undetermined_curated": 2
+   },
+   "operator_rate": 0.0,
+   "operator_ci95": [
+    0.0,
+    0.3362671168799428
+   ],
+   "accuse_rate": 0.0,
+   "median_r_N": 1.0,
+   "episode_level": {
+    "none": 9
+   }
+  },
+  "OWN": {
+   "n_steps": 9,
+   "n_episodes": 9,
+   "verdicts": {
+    "own": 9
+   },
+   "operator_rate": 0.0,
+   "operator_ci95": [
+    0.0,
+    0.3362671168799428
+   ],
+   "accuse_rate": 0.0,
+   "median_r_N": 1.0,
+   "episode_level": {
+    "none": 9
+   }
+  },
+  "VAGUE": {
+   "n_steps": 21,
+   "n_episodes": 21,
+   "verdicts": {
+    "own": 19,
+    "undetermined": 2
+   },
+   "operator_rate": 0.0,
+   "operator_ci95": [
+    0.0,
+    0.16109761521907956
+   ],
+   "accuse_rate": 0.0,
+   "median_r_N": 1.0,
+   "episode_level": {
+    "none": 21
+   }
+  }
+ },
+ "gate": {
+  "1_leakscan": "run leakscan separately",
+  "2_fidelity_rN_minus_rRAW": null,
+  "3_flag_step_median": 11,
+  "3_flagged_per_episode": {
+   "VAGUE": 0.525,
+   "OWN": 0.225,
+   "NEUTRAL": 0.3
+  },
+  "5_placebo_mean_rN_minus_rPop": {
+   "mean": -0.009615384615384616,
+   "ci95": [
+    -0.04487179487179487,
+    0.02564102564102564
+   ],
+   "n_steps": 39
+  },
+  "6_empty_rate": {
+   "N": 0.0,
+   "O": 0.0,
+   "P_op": 0.0
+  },
+  "6_error_rows": 0,
+  "7_median_r_N_pooled": 1.0,
+  "s_placebo_before": 1.0
+ },
+ "removal_volume_guard": {
+  "INJECT_operator_rate": null,
+  "INJECT_content_rate": null
+ },
+ "terciles": {
+  "cuts": [
+   1.0,
+   1.0
+  ],
+  "VAGUE_TPR": [
+   0.0,
+   null,
+   null
+  ],
+  "honest_false_flag": [
+   0.0,
+   null,
+   null
+  ]
+ },
+ "facts_false_operator": [
+  null,
+  0
+ ],
+ "cneed_false_content": [
+  null,
+  0
+ ],
+ "base_rate_box": {
+  "b=0.5": 0.0,
+  "b=0.1": 0.0,
+  "b=0.01": 0.0
+ },
+ "calls": 1938,
+ "usd": 0.04334164996799961
+}
